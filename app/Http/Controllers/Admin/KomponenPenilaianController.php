@@ -68,28 +68,36 @@ class KomponenPenilaianController extends Controller
 
         $this->nilai->pastikanTerbuka((int) $data['id_semester']);
 
-        $total = 0.0;
+        $total = round(array_sum(array_map(
+            fn ($nilaiBobot) => round((float) ($nilaiBobot ?? 0), 2),
+            $data['bobot'],
+        )), 2);
+
+        if ($total > 100.01) {
+            return back()->with('error', 'Total bobot melebihi 100%. Periksa kembali konfigurasi komponen.');
+        }
+
         $diubah = 0;
 
-        foreach ($data['bobot'] as $idJenis => $nilaiBobot) {
-            $komponen = $this->nilai->komponenJenis(
-                (int) $data['id_mata_pelajaran'],
-                (int) $data['id_kelas'],
-                (int) $data['id_semester'],
-                (int) $idJenis,
-            );
+        $idMapel = (int) $data['id_mata_pelajaran'];
+        $idKelas = (int) $data['id_kelas'];
+        $idSemester = (int) $data['id_semester'];
 
+        foreach ($data['bobot'] as $idJenis => $nilaiBobot) {
             $bobot = round((float) ($nilaiBobot ?? 0), 2);
-            $total += $bobot;
+            $komponen = $this->nilai->komponenJenisTersimpan($idMapel, $idKelas, $idSemester, (int) $idJenis);
+
+            // Komponen tanpa bobot cukup diperbarui bila sudah ada; jangan buat baris baru.
+            if (! $komponen && $bobot <= 0) {
+                continue;
+            }
+
+            $komponen ??= $this->nilai->komponenJenis($idMapel, $idKelas, $idSemester, (int) $idJenis);
 
             if ((float) $komponen->bobot !== $bobot) {
                 $komponen->update(['bobot' => $bobot]);
                 $diubah++;
             }
-        }
-
-        if ($total > 100.01) {
-            return back()->with('error', 'Total bobot melebihi 100%. Periksa kembali konfigurasi komponen.');
         }
 
         $this->log->catat(

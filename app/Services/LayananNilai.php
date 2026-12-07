@@ -155,17 +155,27 @@ class LayananNilai
             ->values();
     }
 
+    public function komponenJenisTersimpan(int $idMapel, int $idKelas, int $idSemester, int $idJenis): ?KomponenPenilaian
+    {
+        return KomponenPenilaian::query()
+            ->where('id_mata_pelajaran', $idMapel)
+            ->where('id_kelas', $idKelas)
+            ->where('id_semester', $idSemester)
+            ->where('id_jenis_penilaian', $idJenis)
+            ->first();
+    }
+
     public function komponenJenis(int $idMapel, int $idKelas, int $idSemester, int $idJenis): KomponenPenilaian
     {
-        return KomponenPenilaian::query()->firstOrCreate(
-            [
+        return $this->komponenJenisTersimpan($idMapel, $idKelas, $idSemester, $idJenis)
+            ?? KomponenPenilaian::query()->create([
                 'id_mata_pelajaran' => $idMapel,
                 'id_kelas' => $idKelas,
                 'id_semester' => $idSemester,
                 'id_jenis_penilaian' => $idJenis,
-            ],
-            ['bobot' => 0, 'status_aktif' => true],
-        );
+                'bobot' => 0,
+                'status_aktif' => true,
+            ]);
     }
 
     public function kkm(int $idMapel, int $idKelas, int $idSemester): float
