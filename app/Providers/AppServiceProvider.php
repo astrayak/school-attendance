@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Models\JadwalPelajaran;
+use App\Models\Penilaian;
 use App\Models\PermintaanKonfirmasi;
 use App\Models\SesiAbsensi;
 use App\Models\Siswa;
 use App\Policies\JadwalPelajaranPolicy;
+use App\Policies\PenilaianPolicy;
 use App\Policies\PermintaanKonfirmasiPolicy;
 use App\Policies\SesiAbsensiPolicy;
 use App\Policies\SiswaPolicy;
@@ -15,6 +17,7 @@ use App\Services\LayananGuruPiket;
 use App\Services\LayananJadwal;
 use App\Services\LayananKonfirmasi;
 use App\Services\LayananLogAktivitas;
+use App\Services\LayananNilai;
 use App\Services\LayananNotifikasi;
 use App\Services\LayananPengaturan;
 use App\Services\LayananPeriode;
@@ -39,6 +42,7 @@ class AppServiceProvider extends ServiceProvider
         $this->app->singleton(LayananRekapAbsensi::class);
         $this->app->singleton(LayananAbsensi::class);
         $this->app->singleton(LayananSesi::class);
+        $this->app->singleton(LayananNilai::class);
     }
 
     public function boot(): void
@@ -47,5 +51,6 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(PermintaanKonfirmasi::class, PermintaanKonfirmasiPolicy::class);
         Gate::policy(Siswa::class, SiswaPolicy::class);
         Gate::policy(JadwalPelajaran::class, JadwalPelajaranPolicy::class);
+        Gate::policy(Penilaian::class, PenilaianPolicy::class);
     }
 }
