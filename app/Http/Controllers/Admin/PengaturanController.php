@@ -58,6 +58,6 @@ class PengaturanController extends Controller
 
         return redirect()
             ->route('admin.pengaturan.index')
-            ->with('sukses', 'Pengaturan berhasil disimpan dan berlaku untuk sesi baru pada tanggal hari ini.');
+            ->with('sukses', 'Pengaturan berhasil disimpan dan berlaku untuk sesi hari ini yang belum diisi.');
     }
 }

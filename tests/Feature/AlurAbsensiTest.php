@@ -65,7 +65,9 @@ class AlurAbsensiTest extends TestCase
         $sesi = $this->sesiHariIni('X IPS 1', 3);
         $siswa = app(LayananAbsensi::class)->siswaPadaSesi($sesi);
 
-        $this->assertSame(SesiAbsensi::STATUS_MENUNGGU, $sesi->status_sesi);
+        // Jendela absensi dibuka 30 menit sebelum pelajaran berakhir (11:30),
+        // jadi pada 11:50 sesi sudah berstatus aktif.
+        $this->assertSame(SesiAbsensi::STATUS_AKTIF, $sesi->status_sesi);
         $this->assertCount(10, $siswa);
 
         $data = $siswa->mapWithKeys(fn (Siswa $murid) => [
@@ -111,7 +113,8 @@ class AlurAbsensiTest extends TestCase
 
     public function test_absensi_ditolak_setelah_jendela_ditutup(): void
     {
-        $this->travelTo(Carbon::parse('2026-11-20 12:10:00'));
+        // Pelajaran berakhir 12:00 dan jendela ditutup 120 menit kemudian (14:00).
+        $this->travelTo(Carbon::parse('2026-11-20 14:10:00'));
 
         $guru = $this->pengguna('guru@sekolah.test');
         $sesi = $this->sesiHariIni('X IPS 1', 3);
@@ -372,7 +375,8 @@ class AlurAbsensiTest extends TestCase
 
     public function test_pemeliharaan_menutup_sesi_terlewat_dan_menyelesaikan_konfirmasi_kedaluwarsa(): void
     {
-        $this->travelTo(Carbon::parse('2026-11-20 12:10:00'));
+        // Lewati batas tutup 14:00 agar sesi tanpa absensi ditutup oleh pemeliharaan.
+        $this->travelTo(Carbon::parse('2026-11-20 14:10:00'));
 
         $sesiDemo = SesiAbsensi::where('status_sesi', SesiAbsensi::STATUS_MENUNGGU_KONFIRMASI)->firstOrFail();
         $sesiKosong = $this->sesiHariIni('X IPS 1', 3);

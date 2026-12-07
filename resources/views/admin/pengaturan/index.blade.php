@@ -12,7 +12,7 @@
                 <div class="card-header">
                     <div>
                         <p class="text-sm font-semibold text-ink">Jendela Waktu</p>
-                        <p class="mt-0.5 text-xs text-ink-muted">Perubahan berlaku untuk sesi baru pada tanggal hari ini.</p>
+                        <p class="mt-0.5 text-xs text-ink-muted">Perubahan berlaku untuk sesi hari ini yang belum diisi; sesi yang sudah diisi tidak diubah.</p>
                     </div>
                 </div>
                 <div class="card-body grid gap-4 sm:grid-cols-2">

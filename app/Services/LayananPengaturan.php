@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\DB;
 class LayananPengaturan
 {
     public const BAWAAN = [
-        'menit_buka_sebelum_selesai' => 15,
-        'menit_tutup_setelah_selesai' => 0,
+        'menit_buka_sebelum_selesai' => 30,
+        'menit_tutup_setelah_selesai' => 120,
         'menit_batas_konfirmasi' => 5,
         'detik_per_alihan_konfirmasi' => 60,
         'zona_waktu' => 'Asia/Makassar',
@@ -123,6 +123,10 @@ class LayananPengaturan
                 );
             }
         });
+
+        // Buang cache dalam memori agar proses yang sama langsung membaca nilai baru.
+        $this->nilaiTersimpan = [];
+        $this->tanggalCache = null;
     }
 
     protected function ubahTipe(?string $nilai, string $tipe): mixed

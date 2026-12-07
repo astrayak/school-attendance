@@ -147,7 +147,7 @@ class LayananJadwal
                 default => SesiAbsensi::STATUS_DITUTUP,
             };
 
-            SesiAbsensi::query()->firstOrCreate(
+            $sesi = SesiAbsensi::query()->firstOrCreate(
                 [
                     'id_jadwal' => $jadwal->id_jadwal,
                     'tanggal_pelajaran' => $tanggal->toDateString(),
@@ -162,6 +162,10 @@ class LayananJadwal
                     'status_sesi' => $statusAwal,
                 ]
             );
+
+            if (! $sesi->wasRecentlyCreated) {
+                $this->segarkanJendela($sesi, $dibuka, $ditutup, $batasKonfirmasi);
+            }
         }
 
         return SesiAbsensi::query()
@@ -170,6 +174,45 @@ class LayananJadwal
             ->whereHas('jadwal', fn ($q) => $q->where('id_versi_jadwal', $versi->id_versi_jadwal))
             ->orderBy('waktu_mulai')
             ->get();
+    }
+
+    /**
+     * Terapkan pengaturan jendela terbaru pada sesi yang belum diisi, tanpa
+     * mengubah sesi yang sudah punya absensi, sudah final, atau sudah lewat.
+     */
+    protected function segarkanJendela(
+        SesiAbsensi $sesi,
+        Carbon $dibuka,
+        Carbon $ditutup,
+        Carbon $batasKonfirmasi,
+    ): void {
+        if ($sesi->waktu_disimpan !== null) {
+            return;
+        }
+
+        if (! in_array($sesi->status_sesi, [SesiAbsensi::STATUS_MENUNGGU, SesiAbsensi::STATUS_AKTIF], true)) {
+            return;
+        }
+
+        if ($sesi->tanggal_pelajaran->copy()->startOfDay()->lt(now()->copy()->startOfDay())) {
+            return;
+        }
+
+        $baru = [];
+
+        foreach ([
+            'waktu_absensi_dibuka' => $dibuka,
+            'waktu_absensi_ditutup' => $ditutup,
+            'waktu_batas_konfirmasi' => $batasKonfirmasi,
+        ] as $kolom => $nilai) {
+            if ($sesi->{$kolom} === null || ! $sesi->{$kolom}->equalTo($nilai)) {
+                $baru[$kolom] = $nilai;
+            }
+        }
+
+        if ($baru !== []) {
+            $sesi->update($baru);
+        }
     }
 
     public function pastikanSesiRentang(Carbon $mulai, Carbon $selesai): void
