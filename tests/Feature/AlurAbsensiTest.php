@@ -132,6 +132,94 @@ class AlurAbsensiTest extends TestCase
         );
     }
 
+    public function test_pengaturan_jendela_baru_menyegarkan_sesi_hari_ini_yang_belum_final(): void
+    {
+        $admin = $this->pengguna('admin@sekolah.test');
+        $guru = $this->pengguna('guru@sekolah.test');
+
+        $belumDiisi = $this->sesiHariIni('X IPS 1', 3);
+        $sudahDiisi = $this->sesiHariIni('X IPA 1', 1);
+        $final = app(LayananJadwal::class)->pastikanSesiTanggal(now()->copy()->startOfDay())
+            ->first(fn (SesiAbsensi $sesi) => ! in_array($sesi->id_sesi_absensi, [
+                $belumDiisi->id_sesi_absensi,
+                $sudahDiisi->id_sesi_absensi,
+            ], true));
+
+        $this->assertNotNull($final, 'Butuh sesi ketiga hari ini untuk uji sesi final.');
+
+        // Kondisi lama: jendela 15/0 menit. Satu sesi belum diisi, satu sudah
+        // disimpan, dan satu sudah final (dibatalkan).
+        $jendelaLama = function (SesiAbsensi $sesi): array {
+            $selesai = $sesi->waktu_selesai->copy();
+
+            return [
+                'waktu_absensi_dibuka' => $selesai->copy()->subMinutes(15),
+                'waktu_absensi_ditutup' => $selesai->copy(),
+                'waktu_batas_konfirmasi' => $selesai->copy()->addMinutes(5),
+            ];
+        };
+
+        $belumDiisi->update($jendelaLama($belumDiisi) + [
+            'status_sesi' => SesiAbsensi::STATUS_MENUNGGU,
+            'waktu_disimpan' => null,
+        ]);
+        $sudahDiisi->update($jendelaLama($sudahDiisi) + [
+            'status_sesi' => SesiAbsensi::STATUS_MENUNGGU_KONFIRMASI,
+            'waktu_disimpan' => now()->copy()->subMinutes(20),
+        ]);
+        $final->update($jendelaLama($final) + [
+            'status_sesi' => SesiAbsensi::STATUS_DIBATALKAN,
+            'waktu_disimpan' => null,
+        ]);
+
+        $jendelaSudahDiisi = $jendelaLama($sudahDiisi);
+        $jendelaFinal = $jendelaLama($final);
+
+        // Admin mengubah jendela menjadi buka 45 menit sebelum selesai dan
+        // tutup 60 menit sesudahnya.
+        $nilai = app(LayananPengaturan::class)->semua();
+        $nilai['menit_buka_sebelum_selesai'] = 45;
+        $nilai['menit_tutup_setelah_selesai'] = 60;
+        $nilai['menit_batas_konfirmasi'] = 5;
+
+        $this->actingAs($admin)
+            ->post(route('admin.pengaturan.store'), $nilai)
+            ->assertRedirect(route('admin.pengaturan.index'))
+            ->assertSessionHasNoErrors();
+
+        // Membuka dasbor guru menyinkronkan sesi hari ini dengan pengaturan baru.
+        $this->actingAs($guru)->get(route('guru.dashboard'))->assertOk();
+
+        $belum = $belumDiisi->fresh();
+        $selesai = $belum->waktu_selesai->copy();
+
+        $this->assertTrue(
+            $belum->waktu_absensi_dibuka->equalTo($selesai->copy()->subMinutes(45)),
+            'Sesi yang belum diisi harus memakai jendela buka terbaru.'
+        );
+        $this->assertTrue(
+            $belum->waktu_absensi_ditutup->equalTo($selesai->copy()->addMinutes(60)),
+            'Sesi yang belum diisi harus memakai jendela tutup terbaru.'
+        );
+        $this->assertTrue($belum->waktu_batas_konfirmasi->equalTo($selesai->copy()->addMinutes(5)));
+
+        $sudah = $sudahDiisi->fresh();
+        foreach ($jendelaSudahDiisi as $kolom => $nilaiLama) {
+            $this->assertTrue(
+                $sudah->{$kolom}->equalTo($nilaiLama),
+                "Sesi yang sudah diisi tidak boleh berubah pada {$kolom}."
+            );
+        }
+
+        $tertutup = $final->fresh();
+        foreach ($jendelaFinal as $kolom => $nilaiLama) {
+            $this->assertTrue(
+                $tertutup->{$kolom}->equalTo($nilaiLama),
+                "Sesi yang sudah final tidak boleh berubah pada {$kolom}."
+            );
+        }
+    }
+
     public function test_qr_menolak_pemindaian_duplikat_qr_dicabut_dan_kelas_lain(): void
     {
         // Senin, 23 November 2026: slot pertama X IPA 1 (Matematika, Budi).
