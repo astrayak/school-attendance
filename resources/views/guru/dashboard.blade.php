@@ -184,4 +184,43 @@
     </div>
 </div>
 
+<div class="card mt-5">
+    <div class="card-header">
+        <div>
+            <h3 class="section-title">Guru yang login hari ini</h3>
+            <p class="mt-0.5 text-[12px] text-ink-muted">Daftar rekan guru yang aktif masuk pada {{ now()->locale('id')->translatedFormat('l, d F Y') }}. Semua guru dapat saling melihat.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 border border-moss/25 bg-moss-soft px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-moss">
+            <span class="h-1.5 w-1.5 rounded-full bg-moss"></span>
+            {{ $guruLoginHariIni->count() }} guru
+        </span>
+    </div>
+    @if ($guruLoginHariIni->isEmpty())
+        <x-empty judul="Belum ada guru yang login hari ini" pesan="Daftar akan terisi otomatis ketika rekan guru masuk ke akun mereka hari ini." ikon="users" />
+    @else
+        <ul class="grid gap-px bg-line sm:grid-cols-2 xl:grid-cols-3">
+            @foreach ($guruLoginHariIni as $penggunaGuru)
+                @php($gurunya = $penggunaGuru->guru)
+                @php($sendiri = $penggunaGuru->id_pengguna === $guru->id_pengguna)
+                <li class="flex items-center gap-3 bg-surface px-5 py-3.5">
+                    <span class="relative shrink-0">
+                        <x-avatar :pengguna="$penggunaGuru" :nama="$gurunya?->nama_lengkap ?? $penggunaGuru->nama_pengguna" ukuran="md" />
+                        <span class="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-surface bg-moss" title="Login hari ini"></span>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-[13px] font-bold text-ink">
+                            {{ $gurunya?->nama_lengkap ?? $penggunaGuru->nama_pengguna }}
+                            @if ($sendiri)
+                                <span class="ml-1 font-mono text-[9.5px] uppercase tracking-[0.08em] text-moss">(Anda)</span>
+                            @endif
+                        </p>
+                        <p class="mt-0.5 font-mono text-[10.5px] text-ink-muted">
+                            Login {{ $penggunaGuru->terakhir_login?->format('H:i') }} · {{ $penggunaGuru->terakhir_login?->diffForHumans() }}
+                        </p>
+                    </div>
+                </li>
+            @endforeach
+        </ul>
+    @endif
+</div>
 @endsection

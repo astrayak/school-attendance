@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Guru;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Guru\Concerns\ProfilGuru;
 use App\Models\JadwalGuruPiket;
+use App\Models\Pengguna;
 use App\Models\SesiAbsensi;
 use App\Services\LayananGuruPiket;
 use App\Services\LayananJadwal;
@@ -73,6 +74,16 @@ class DashboardController extends Controller
             ->limit(5)
             ->get();
 
+        // Guru yang login hari ini — semua guru saling dapat melihat satu sama lain.
+        $guruLoginHariIni = Pengguna::query()
+            ->with('guru')
+            ->where('peran', 'guru')
+            ->where('status_aktif', true)
+            ->whereNotNull('terakhir_login')
+            ->whereDate('terakhir_login', now()->toDateString())
+            ->orderByDesc('terakhir_login')
+            ->get();
+
         $urutanHari = array_keys(Status::HARI);
         $labelPeriode = $periode->label($semesterAktif);
         $ringkasanNilai = $layananNilai->statistikGuru($pengguna);
@@ -89,6 +100,7 @@ class DashboardController extends Controller
             'jadwalMingguIni',
             'jadwalPiket',
             'notifikasi',
+            'guruLoginHariIni',
             'urutanHari',
             'ringkasanNilai',
         ));
