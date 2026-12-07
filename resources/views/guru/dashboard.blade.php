@@ -6,10 +6,10 @@
 @endsection
 
 @section('aksi')
-    <a href="{{ route('guru.nilai.index') }}" class="btn-secondary btn-sm">
+    <a href="{{ route('guru.nilai.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="clipboard-list" class="h-4 w-4"></i> Penilaian
     </a>
-    <a href="{{ route('guru.sesi.index') }}" class="btn-primary btn-sm">
+    <a href="{{ route('guru.sesi.index') }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="list-checks" class="h-4 w-4"></i> Sesi Hari Ini
     </a>
 @endsection
@@ -22,15 +22,15 @@
     <x-stat-card label="Perlu Pemeriksaan" :nilai="$statistik['perlu_pemeriksaan']" ikon="alert-triangle" warna="clay" keterangan="Perlu ditindaklanjuti" />
 </div>
 
-<div class="mt-5 card">
-    <div class="card-header">
+<div class="mt-5 ds-card">
+    <div class="ds-card__head">
         <div>
-            <h3 class="section-title">Ringkasan penilaian</h3>
+            <h3 class="ds-card__title">Ringkasan penilaian</h3>
             <p class="mt-0.5 text-[12px] text-ink-muted">
                 {{ $ringkasanNilai['mapel'] }} mata pelajaran · {{ $ringkasanNilai['kelas'] }} kelas · {{ $ringkasanNilai['siswa'] }} siswa pada periode berjalan.
             </p>
         </div>
-        <a href="{{ route('guru.nilai.index') }}" class="btn-ghost btn-sm">Kelola penilaian</a>
+        <a href="{{ route('guru.nilai.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Kelola penilaian</a>
     </div>
     <div class="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div class="px-5 py-4">
@@ -58,20 +58,20 @@
                 <p class="text-[13px] font-bold text-ink">Anda bertugas sebagai guru piket hari ini</p>
                 <p class="mt-0.5 text-[12px] text-ink-muted">{{ $statistik['piket'] }} sesi belum ditangani dapat Anda ambil alih bila diperlukan.</p>
             </div>
-            <a href="{{ route('guru.piket.index') }}" class="btn-secondary btn-sm">Buka piket</a>
+            <a href="{{ route('guru.piket.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm">Buka piket</a>
         </div>
     </div>
 @endif
 
 <div class="mt-5 grid gap-5 xl:grid-cols-3">
     <div class="space-y-5 xl:col-span-2">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
-                    <h3 class="section-title">Sesi absensi hari ini</h3>
+                    <h3 class="ds-card__title">Sesi absensi hari ini</h3>
                     <p class="mt-0.5 text-[12px] text-ink-muted">Sesi yang Anda ampu atau Anda ambil alih.</p>
                 </div>
-                <a href="{{ route('guru.sesi.index') }}" class="btn-ghost btn-sm">Lihat semua</a>
+                <a href="{{ route('guru.sesi.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Lihat semua</a>
             </div>
             @if ($sesiSaya->isEmpty())
                 <x-empty judul="Tidak ada sesi hari ini" pesan="Sesi akan muncul sesuai jadwal aktif. Gunakan menu Jadwal Saya untuk melihat jadwal mingguan." ikon="calendar-check" />
@@ -88,17 +88,17 @@
                                 <p class="mt-0.5 truncate text-[11.5px] text-ink-muted">{{ $sesi->jadwal?->kelas?->nama_kelas }} · {{ $sesi->guruPelaksana?->nama_lengkap ?? $sesi->guruPenanggungJawab?->nama_lengkap }}</p>
                             </div>
                             <x-status :status="$sesi->status_sesi" kelompok="SESI" />
-                            <a href="{{ route('guru.sesi.show', $sesi) }}" class="btn-secondary btn-sm">Detail</a>
+                            <a href="{{ route('guru.sesi.show', $sesi) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Detail</a>
                         </div>
                     @endforeach
                 </div>
             @endif
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
-                    <h3 class="section-title">Jadwal mengajar mingguan</h3>
+                    <h3 class="ds-card__title">Jadwal mengajar mingguan</h3>
                     <p class="mt-0.5 text-[12px] text-ink-muted">{{ $versi?->nama_versi ?? 'Belum ada versi jadwal aktif' }} · {{ $labelPeriode }}</p>
                 </div>
             </div>
@@ -133,13 +133,13 @@
     </div>
 
     <div class="space-y-5">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
-                    <h3 class="section-title">Notifikasi terbaru</h3>
+                    <h3 class="ds-card__title">Notifikasi terbaru</h3>
                     <p class="mt-0.5 text-[12px] text-ink-muted">Belum dibaca</p>
                 </div>
-                <a href="{{ route('notifikasi.index') }}" class="btn-ghost btn-sm">Semua</a>
+                <a href="{{ route('notifikasi.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Semua</a>
             </div>
             @if ($notifikasi->isEmpty())
                 <x-empty judul="Tidak ada notifikasi baru" ikon="bell" />
@@ -156,10 +156,10 @@
             @endif
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
-                    <h3 class="section-title">Jadwal piket</h3>
+                    <h3 class="ds-card__title">Jadwal piket</h3>
                     <p class="mt-0.5 text-[12px] text-ink-muted">Penugasan aktif Anda.</p>
                 </div>
             </div>
@@ -184,10 +184,10 @@
     </div>
 </div>
 
-<div class="card mt-5">
-    <div class="card-header">
+<div class="ds-card mt-5">
+    <div class="ds-card__head">
         <div>
-            <h3 class="section-title">Guru yang login hari ini</h3>
+            <h3 class="ds-card__title">Guru yang login hari ini</h3>
             <p class="mt-0.5 text-[12px] text-ink-muted">Daftar rekan guru yang aktif masuk pada {{ now()->locale('id')->translatedFormat('l, d F Y') }}. Semua guru dapat saling melihat.</p>
         </div>
         <span class="inline-flex items-center gap-1.5 border border-moss/25 bg-moss-soft px-2 py-1 font-mono text-[10px] uppercase tracking-[0.08em] text-moss">

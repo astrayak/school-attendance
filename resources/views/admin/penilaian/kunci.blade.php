@@ -4,16 +4,16 @@
 @section('deskripsi', 'Kunci nilai per semester agar guru tidak dapat mengubah nilai setelah periode berakhir.')
 
 @section('konten')
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Periode nilai</p>
             <p class="mt-0.5 text-xs text-ink-muted">Mengunci semester berlaku untuk seluruh mata pelajaran, kelas, dan guru.</p>
         </div>
     </div>
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-line">
-            <thead class="table-head">
+        <table class="ds-table min-w-full divide-y divide-line">
+            <thead>
                 <tr>
                     <th class="px-4 py-3">Semester</th>
                     <th class="px-3 py-3 text-center">Penugasan</th>
@@ -42,11 +42,11 @@
                             <form method="POST" action="{{ route('admin.kunci-nilai.toggle', $item) }}" class="flex flex-wrap items-center gap-2">
                                 @csrf
                                 @unless ($kunciItem?->terkunci)
-                                    <input type="text" name="catatan" maxlength="255" class="form-input !w-48 !py-1 !text-xs" placeholder="Alasan mengunci" required>
+                                    <input type="text" name="catatan" maxlength="255" class="ds-input !w-48 !py-1 !text-xs" placeholder="Alasan mengunci" required>
                                 @else
-                                    <input type="text" name="catatan" maxlength="255" class="form-input !w-48 !py-1 !text-xs" placeholder="Catatan membuka (opsional)">
+                                    <input type="text" name="catatan" maxlength="255" class="ds-input !w-48 !py-1 !text-xs" placeholder="Catatan membuka (opsional)">
                                 @endunless
-                                <button type="submit" class="{{ $kunciItem?->terkunci ? 'btn-secondary' : 'btn-primary' }} btn-sm">
+                                <button type="submit" class="{{ $kunciItem?->terkunci ? 'ds-btn ds-btn--subtle' : 'ds-btn ds-btn--primary' }} ds-btn--sm">
                                     <i data-lucide="{{ $kunciItem?->terkunci ? 'lock-open' : 'lock' }}" class="h-3.5 w-3.5"></i>
                                     {{ $kunciItem?->terkunci ? 'Buka Kunci' : 'Kunci' }}
                                 </button>

@@ -4,7 +4,7 @@
 @section('deskripsi', 'Ringkasan kehadiran dan jadwal Anda hari ini.')
 
 @section('aksi')
-    <a href="{{ route('siswa.qr') }}" class="btn-primary btn-sm"><i data-lucide="qr-code" class="h-4 w-4"></i> QR Code Saya</a>
+    <a href="{{ route('siswa.qr') }}" class="ds-btn ds-btn--primary ds-btn--sm"><i data-lucide="qr-code" class="h-4 w-4"></i> QR Code Saya</a>
 @endsection
 
 @section('konten')
@@ -15,7 +15,7 @@
                 <div class="flex min-w-0 items-start gap-4">
                     <x-avatar :pengguna="$siswa->pengguna" :nama="$siswa->nama_lengkap" ukuran="lg" />
                     <div class="min-w-0">
-                        <p class="kicker">{{ now()->locale('id')->translatedFormat('l, d F Y') }}</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">{{ now()->locale('id')->translatedFormat('l, d F Y') }}</p>
                         <h2 class="mt-2 font-serif text-[28px] font-semibold leading-tight tracking-[-0.02em] text-ink">Halo, {{ $siswa->nama_lengkap }}</h2>
                         <p class="mt-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-ink-muted">
                             {{ $kelas?->nama_kelas ?? 'Belum memiliki kelas' }} · NIS {{ $siswa->nis }}
@@ -37,7 +37,7 @@
                         ['Alpha', $statistik['alpha']],
                     ] as $sel)
                         <div class="min-w-[86px] bg-surface px-4 py-3 text-center">
-                            <dt class="kicker">{{ $sel[0] }}</dt>
+                            <dt class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">{{ $sel[0] }}</dt>
                             <dd class="mt-1 font-serif text-[21px] font-semibold leading-none tabular-nums text-ink">{{ $sel[1] }}</dd>
                         </div>
                     @endforeach
@@ -52,23 +52,23 @@
             <p class="flex-1 text-[12.5px] leading-relaxed text-ink-soft">
                 Anda memiliki <strong class="font-bold text-ink">{{ $jumlahMenunggu }}</strong> permintaan konfirmasi pembelajaran yang menunggu jawaban. Konfirmasi sebelum batas waktu berakhir.
             </p>
-            <a href="{{ route('siswa.konfirmasi.index') }}" class="btn-primary btn-sm shrink-0">Konfirmasi sekarang</a>
+            <a href="{{ route('siswa.konfirmasi.index') }}" class="ds-btn ds-btn--primary ds-btn--sm shrink-0">Konfirmasi sekarang</a>
         </div>
     @endif
 
     <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <x-stat-card label="Hadir" :nilai="$statistik['hadir']" ikon="check-circle-2" warna="moss" keterangan="$labelPeriode" />
-        <x-stat-card label="Izin" :nilai="$statistik['izin']" ikon="file-text" warna="ochre" keterangan="$labelPeriode" />
-        <x-stat-card label="Sakit" :nilai="$statistik['sakit']" ikon="thermometer" warna="slateblue" keterangan="$labelPeriode" />
-        <x-stat-card label="Alpha" :nilai="$statistik['alpha']" ikon="x-circle" warna="clay" keterangan="$labelPeriode" />
+        <x-stat-card label="Hadir" :nilai="$statistik['hadir']" ikon="check-circle-2" warna="moss" :keterangan="$labelPeriode" />
+        <x-stat-card label="Izin" :nilai="$statistik['izin']" ikon="file-text" warna="ochre" :keterangan="$labelPeriode" />
+        <x-stat-card label="Sakit" :nilai="$statistik['sakit']" ikon="thermometer" warna="slateblue" :keterangan="$labelPeriode" />
+        <x-stat-card label="Alpha" :nilai="$statistik['alpha']" ikon="x-circle" warna="clay" :keterangan="$labelPeriode" />
     </div>
 
     <div class="grid gap-5 xl:grid-cols-3">
         <div class="space-y-5 xl:col-span-2">
-            <div class="card">
-                <div class="card-header">
+            <div class="ds-card">
+                <div class="ds-card__head">
                     <div>
-                        <h3 class="section-title">Jadwal hari ini</h3>
+                        <h3 class="ds-card__title">Jadwal hari ini</h3>
                         <p class="mt-0.5 text-[12px] text-ink-muted">{{ $sesiHariIni->count() }} sesi pembelajaran untuk kelas Anda.</p>
                     </div>
                     @if ($rekapHariIni)
@@ -112,21 +112,21 @@
                 @endif
             </div>
 
-            <div class="card">
-                <div class="card-header">
+            <div class="ds-card">
+                <div class="ds-card__head">
                     <div>
-                        <h3 class="section-title">Riwayat terbaru</h3>
+                        <h3 class="ds-card__title">Riwayat terbaru</h3>
                         <p class="mt-0.5 text-[12px] text-ink-muted">5 catatan kehadiran terakhir Anda.</p>
                     </div>
-                    <a href="{{ route('siswa.riwayat.index') }}" class="btn-ghost btn-sm">Lihat semua</a>
+                    <a href="{{ route('siswa.riwayat.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Lihat semua</a>
                 </div>
 
                 @if ($riwayatTerbaru->isEmpty())
                     <x-empty judul="Belum ada riwayat" pesan="Catatan kehadiran akan muncul setelah guru menyimpan absensi." ikon="history" />
                 @else
                     <div class="overflow-x-auto">
-                        <table class="min-w-full divide-y divide-line">
-                            <thead class="table-head">
+                        <table class="ds-table min-w-full divide-y divide-line">
+                            <thead>
                                 <tr>
                                     <th class="px-5 py-2.5">Tanggal</th>
                                     <th class="px-4 py-2.5">Mata pelajaran</th>
@@ -137,14 +137,14 @@
                             <tbody class="divide-y divide-line">
                                 @foreach ($riwayatTerbaru as $catatan)
                                     <tr class="transition-colors hover:bg-paper/70">
-                                        <td class="table-cell font-mono text-[11px]">{{ $catatan->sesiAbsensi?->tanggal_pelajaran?->format('d/m/Y') ?? '—' }}</td>
+                                        <td class="font-mono text-[11px]">{{ $catatan->sesiAbsensi?->tanggal_pelajaran?->format('d/m/Y') ?? '—' }}</td>
                                         <td class="px-4 py-3">
                                             <p class="text-[12.5px] font-bold text-ink">{{ $catatan->sesiAbsensi?->jadwal?->mataPelajaran?->nama_mata_pelajaran ?? '—' }}</p>
                                             <p class="text-[11px] text-ink-muted">{{ $catatan->sesiAbsensi?->jadwal?->kelas?->nama_kelas }}</p>
                                         </td>
                                         <td class="px-4 py-3"><x-status :status="$catatan->status_kehadiran" kelompok="KEHADIRAN" /></td>
                                         <td class="px-5 py-3 text-right">
-                                            <a href="{{ route('siswa.riwayat.show', $catatan) }}" class="btn-secondary btn-sm">Detail</a>
+                                            <a href="{{ route('siswa.riwayat.show', $catatan) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Detail</a>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -156,39 +156,39 @@
         </div>
 
         <div class="space-y-5">
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="section-title">Rekap semester ini</h3>
+            <div class="ds-card">
+                <div class="ds-card__head">
+                    <h3 class="ds-card__title">Rekap semester ini</h3>
                 </div>
-                <div class="card-body space-y-4">
+                <div class="space-y-4">
                     <div>
                         <div class="flex items-baseline justify-between gap-3">
                             <span class="text-[12px] text-ink-soft">Persentase kehadiran</span>
                             <span class="font-mono text-[13px] font-medium tabular-nums text-ink">{{ number_format($statistik['persentase'], 1, ',', '.') }}%</span>
                         </div>
-                        <div class="progress-track mt-2">
-                            <div class="progress-bar bg-moss" style="width: {{ min(100, max(0, $statistik['persentase'])) }}%"></div>
+                        <div class="h-2 overflow-hidden rounded-full bg-line mt-2">
+                            <div class="h-full rounded-full bg-moss" style="width: {{ min(100, max(0, $statistik['persentase'])) }}%"></div>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-px border border-line bg-line">
                         <div class="bg-surface px-3 py-2.5 text-center">
                             <p class="font-serif text-[20px] font-semibold leading-none tabular-nums text-ink">{{ $statistik['total'] }}</p>
-                            <p class="kicker mt-1.5">Total pertemuan</p>
+                            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted mt-1.5">Total pertemuan</p>
                         </div>
                         <div class="bg-surface px-3 py-2.5 text-center">
                             <p class="font-serif text-[20px] font-semibold leading-none tabular-nums text-ink">{{ $rekapSemester->count() }}</p>
-                            <p class="kicker mt-1.5">Mata pelajaran</p>
+                            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted mt-1.5">Mata pelajaran</p>
                         </div>
                     </div>
-                    <a href="{{ route('siswa.rekap.mapel') }}" class="btn-secondary w-full">Rekap per mapel</a>
+                    <a href="{{ route('siswa.rekap.mapel') }}" class="ds-btn ds-btn--subtle w-full">Rekap per mapel</a>
                 </div>
             </div>
 
             @if ($permintaanMenunggu->isNotEmpty())
-                <div class="card">
-                    <div class="card-header">
+                <div class="ds-card">
+                    <div class="ds-card__head">
                         <div>
-                            <h3 class="section-title">Perlu konfirmasi</h3>
+                            <h3 class="ds-card__title">Perlu konfirmasi</h3>
                             <p class="mt-0.5 text-[12px] text-ink-muted">Jawab sebelum batas waktu.</p>
                         </div>
                         <span class="font-mono text-[11px] font-medium text-ochre">{{ $jumlahMenunggu }}</span>
@@ -204,14 +204,14 @@
                         @endforeach
                     </ul>
                     <div class="border-t border-line px-5 py-3">
-                        <a href="{{ route('siswa.konfirmasi.index') }}" class="btn-primary btn-sm w-full">Buka konfirmasi</a>
+                        <a href="{{ route('siswa.konfirmasi.index') }}" class="ds-btn ds-btn--primary ds-btn--sm w-full">Buka konfirmasi</a>
                     </div>
                 </div>
             @endif
 
-            <div class="card">
-                <div class="card-header">
-                    <h3 class="section-title">Akses cepat</h3>
+            <div class="ds-card">
+                <div class="ds-card__head">
+                    <h3 class="ds-card__title">Akses cepat</h3>
                 </div>
                 <div class="divide-y divide-line">
                     @foreach ([

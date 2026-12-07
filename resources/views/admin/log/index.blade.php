@@ -4,51 +4,51 @@
 @section('deskripsi', 'Jejak audit seluruh perubahan data dan tindakan pengguna.')
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('admin.log.index') }}" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
             <div class="relative xl:col-span-2">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-ink-muted">
                     <i data-lucide="search" class="h-4 w-4"></i>
                 </span>
-                <input type="search" name="q" value="{{ $pencarian }}" class="form-input pl-9" placeholder="Cari deskripsi atau nama pengguna...">
+                <input type="search" name="q" value="{{ $pencarian }}" class="ds-input pl-9!" placeholder="Cari deskripsi atau nama pengguna...">
             </div>
-            <select name="pengguna" class="form-select">
+            <select name="pengguna" class="ds-select">
                 <option value="">Semua pengguna</option>
                 @foreach ($pengguna as $item)
                     <option value="{{ $item->id_pengguna }}" @selected((string) $idPengguna === (string) $item->id_pengguna)>{{ $item->nama_pengguna }}</option>
                 @endforeach
             </select>
-            <select name="modul" class="form-select">
+            <select name="modul" class="ds-select">
                 <option value="">Semua modul</option>
                 @foreach ($modulList as $item)
                     <option value="{{ $item }}" @selected($modul === $item)>{{ $item }}</option>
                 @endforeach
             </select>
-            <select name="jenis" class="form-select">
+            <select name="jenis" class="ds-select">
                 <option value="">Semua jenis</option>
                 @foreach ($jenisList as $item)
                     <option value="{{ $item }}" @selected($jenis === $item)>{{ $item }}</option>
                 @endforeach
             </select>
             <div class="flex gap-2">
-                <button type="submit" class="btn-secondary">Filter</button>
-                <a href="{{ route('admin.log.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Filter</button>
+                <a href="{{ route('admin.log.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
             <div class="sm:col-span-2 xl:col-span-3">
-                <label class="form-label text-xs">Dari tanggal</label>
-                <input type="date" name="dari" value="{{ $dari->toDateString() }}" class="form-input">
+                <label class="ds-label text-xs">Dari tanggal</label>
+                <input type="date" name="dari" value="{{ $dari->toDateString() }}" class="ds-input">
             </div>
             <div class="sm:col-span-2 xl:col-span-3">
-                <label class="form-label text-xs">Sampai tanggal</label>
-                <input type="date" name="sampai" value="{{ $sampai->toDateString() }}" class="form-input">
+                <label class="ds-label text-xs">Sampai tanggal</label>
+                <input type="date" name="sampai" value="{{ $sampai->toDateString() }}" class="ds-input">
             </div>
         </form>
     </div>
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Riwayat aktivitas</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $log->total() }} aktivitas ditemukan · {{ $dari->format('d/m/Y') }} – {{ $sampai->format('d/m/Y') }}</p>
@@ -59,8 +59,8 @@
         <x-empty judul="Tidak ada aktivitas" pesan="Ubah filter atau perluas rentang tanggal." ikon="history" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Waktu</th>
                         <th class="px-4 py-3">Pengguna</th>
@@ -81,14 +81,14 @@
                                 <p class="text-sm font-medium text-ink">{{ $item->pengguna?->nama_pengguna ?? 'Sistem' }}</p>
                                 <p class="text-xs text-ink-muted">{{ \App\Support\Status::label('PERAN', $item->pengguna?->peran) }}</p>
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 <span class="inline-flex rounded-sm bg-paper-deep px-2 py-1 text-xs font-medium text-ink-soft">{{ $item->nama_modul }}</span>
                             </td>
                             <td class="px-4 py-3">
                                 <p class="text-sm text-ink-soft">{{ $item->deskripsi_aktivitas }}</p>
                                 <p class="text-xs text-ink-muted">{{ $item->jenis_aktivitas }}{{ $item->jenis_data ? ' · '.$item->jenis_data : '' }}{{ $item->id_data_terkait ? ' #'.$item->id_data_terkait : '' }}</p>
                             </td>
-                            <td class="table-cell text-xs">{{ $item->alamat_ip ?: '—' }}</td>
+                            <td class="text-xs">{{ $item->alamat_ip ?: '—' }}</td>
                             <td class="px-5 py-3">
                                 @if ($item->data_sebelumnya || $item->data_sesudahnya)
                                     <details>

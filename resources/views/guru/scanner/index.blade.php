@@ -4,7 +4,7 @@
 @section('deskripsi', 'Pindai QR Code siswa pada sesi yang jendela absensinya sedang terbuka.')
 
 @section('aksi')
-    <a href="{{ route('guru.sesi.index') }}" class="btn-ghost btn-sm">Sesi Hari Ini</a>
+    <a href="{{ route('guru.sesi.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Sesi Hari Ini</a>
 @endsection
 
 @section('konten')
@@ -19,8 +19,8 @@
     <x-stat-card label="Sudah Disimpan" :nilai="$sesi->whereNotNull('waktu_disimpan')->count()" ikon="check-circle-2" warna="violet" />
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Sesi yang dapat dipindai</p>
             <p class="mt-0.5 text-xs text-ink-muted">Hanya sesi dengan jendela absensi terbuka yang menampilkan tombol scanner.</p>
@@ -35,8 +35,8 @@
         <x-empty judul="Tidak ada sesi hari ini" pesan="Sesi dibuat otomatis dari jadwal aktif. Pastikan jadwal semester berjalan sudah diatur admin." ikon="calendar-x" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Waktu</th>
                         <th class="px-4 py-3">Kelas & mapel</th>
@@ -58,11 +58,11 @@
                                 <p class="text-sm font-semibold text-ink">{{ $item->jadwal?->mataPelajaran?->nama_mata_pelajaran ?? '—' }}</p>
                                 <p class="text-xs text-ink-muted">{{ $item->jadwal?->kelas?->nama_kelas }}</p>
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 <p>{{ $item->guruPelaksana?->nama_lengkap ?? $item->guruPenanggungJawab?->nama_lengkap ?? '—' }}</p>
                                 <p class="text-xs text-ink-muted">{{ \App\Support\Status::label('JENIS_PELAKSANA', $item->jenis_pelaksana) }}</p>
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 {{ $item->waktu_absensi_dibuka?->format('H:i') }} – {{ $item->waktu_absensi_ditutup?->format('H:i') }}
                                 @if ($siap)
                                     <span class="mt-1 block text-[11px] font-medium text-moss">Sedang terbuka</span>
@@ -78,9 +78,9 @@
                             </td>
                             <td class="px-5 py-3 text-right">
                                 @if ($siap)
-                                    <a href="{{ route('guru.scanner.show', $item) }}" class="btn-primary btn-sm"><i data-lucide="scan-line" class="h-3.5 w-3.5"></i> Pindai</a>
+                                    <a href="{{ route('guru.scanner.show', $item) }}" class="ds-btn ds-btn--primary ds-btn--sm"><i data-lucide="scan-line" class="h-3.5 w-3.5"></i> Pindai</a>
                                 @else
-                                    <a href="{{ route('guru.sesi.show', $item) }}" class="btn-secondary btn-sm">Detail</a>
+                                    <a href="{{ route('guru.sesi.show', $item) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Detail</a>
                                 @endif
                             </td>
                         </tr>

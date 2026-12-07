@@ -4,10 +4,10 @@
 @section('deskripsi', $mapelTerpilih?->nama_mata_pelajaran.' · '.$kelasTerpilih?->nama_kelas)
 
 @section('aksi')
-    <button type="button" onclick="window.print()" class="btn-primary btn-sm">
+    <button type="button" onclick="window.print()" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="printer" class="h-4 w-4"></i> Cetak Sekarang
     </button>
-    <a href="{{ route('guru.nilai.rekap', ['semester' => $semester->id_semester, 'mapel' => $idMapel, 'kelas' => $idKelas]) }}" class="btn-secondary btn-sm">Kembali</a>
+    <a href="{{ route('guru.nilai.rekap', ['semester' => $semester->id_semester, 'mapel' => $idMapel, 'kelas' => $idKelas]) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Kembali</a>
 @endsection
 
 @section('konten')
@@ -15,13 +15,13 @@
     @media print {
         body { background: #fff !important; }
         aside, nav, header, footer, .no-print { display: none !important; }
-        .card { border: 1px solid #ccc !important; box-shadow: none !important; }
+        .ds-card { border: 1px solid #ccc !important; box-shadow: none !important; }
         main { padding: 0 !important; }
     }
 </style>
 
-<div class="card">
-    <div class="card-body">
+<div class="ds-card">
+    <div>
         <div class="mb-6 border-b border-line pb-4 text-center">
             <p class="font-serif text-lg font-semibold text-ink">{{ config('app.name') }}</p>
             <p class="mt-1 text-sm text-ink-soft">Rekap Nilai Akademik</p>

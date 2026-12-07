@@ -5,45 +5,45 @@
 
 @section('aksi')
     @if ($versiTerpilih && $bolehUbah)
-        <a href="{{ route('admin.jadwal.create', ['versi' => $versiTerpilih->id_versi_jadwal]) }}" class="btn-primary btn-sm">
+        <a href="{{ route('admin.jadwal.create', ['versi' => $versiTerpilih->id_versi_jadwal]) }}" class="ds-btn ds-btn--primary ds-btn--sm">
             <i data-lucide="plus" class="h-4 w-4"></i> Tambah Jadwal
         </a>
     @endif
 @endsection
 
 @section('konten')
-<div class="card mb-6" x-data="{ bukaVersi: false }">
-    <div class="card-body">
+<div class="ds-card mb-6" x-data="{ bukaVersi: false }">
+    <div>
         <form method="GET" action="{{ route('admin.jadwal.index') }}" class="grid gap-3 lg:grid-cols-[220px_260px_200px_160px_auto]">
-            <select name="semester" class="form-select" onchange="this.form.submit()">
+            <select name="semester" class="ds-select" onchange="this.form.submit()">
                 @foreach ($semester as $item)
                     <option value="{{ $item->id_semester }}" @selected((string) $idSemester === (string) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} · {{ $item->tahunAjaran?->nama_tahun_ajaran }}
                     </option>
                 @endforeach
             </select>
-            <select name="versi" class="form-select" onchange="this.form.submit()">
+            <select name="versi" class="ds-select" onchange="this.form.submit()">
                 @foreach ($versi as $item)
                     <option value="{{ $item->id_versi_jadwal }}" @selected((string) $versiTerpilih?->id_versi_jadwal === (string) $item->id_versi_jadwal)>
                         {{ $item->nama_versi }} ({{ ucfirst($item->status_versi) }})
                     </option>
                 @endforeach
             </select>
-            <select name="kelas" class="form-select">
+            <select name="kelas" class="ds-select">
                 <option value="">Semua kelas</option>
                 @foreach ($kelas as $item)
                     <option value="{{ $item->id_kelas }}" @selected((string) $idKelas === (string) $item->id_kelas)>{{ $item->nama_kelas }}</option>
                 @endforeach
             </select>
-            <select name="hari" class="form-select">
+            <select name="hari" class="ds-select">
                 <option value="">Semua hari</option>
                 @foreach (\App\Support\Status::HARI as $nilai => $label)
                     <option value="{{ $nilai }}" @selected($hari === $nilai)>{{ $label }}</option>
                 @endforeach
             </select>
             <div class="flex gap-2">
-                <button type="submit" class="btn-secondary">Filter</button>
-                <a href="{{ route('admin.jadwal.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Filter</button>
+                <a href="{{ route('admin.jadwal.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
 
@@ -75,18 +75,18 @@
                 @endif
             </div>
             <div class="flex flex-wrap gap-2">
-                <button type="button" class="btn-secondary btn-sm" @click="bukaVersi = true">
+                <button type="button" class="ds-btn ds-btn--subtle ds-btn--sm" @click="bukaVersi = true">
                     <i data-lucide="file-plus-2" class="h-4 w-4"></i> Versi Baru
                 </button>
                 @if ($versiTerpilih && $versiTerpilih->status_versi !== 'draf')
-                    <button type="button" class="btn-secondary btn-sm" data-buka-revisi>
+                    <button type="button" class="ds-btn ds-btn--subtle ds-btn--sm" data-buka-revisi>
                         <i data-lucide="git-branch" class="h-4 w-4"></i> Buat Revisi
                     </button>
                 @endif
                 @if ($versiTerpilih && $versiTerpilih->status_versi !== 'aktif')
                     <form method="POST" action="{{ route('admin.jadwal.versi.aktifkan', $versiTerpilih) }}">
                         @csrf
-                        <button type="submit" class="btn-primary btn-sm" @if ($versiTerpilih->status_versi === 'draf') onclick="return confirm('Aktifkan versi {{ $versiTerpilih->nama_versi }}? Versi aktif sebelumnya akan diarsipkan.')" @endif>
+                        <button type="submit" class="ds-btn ds-btn--primary ds-btn--sm" @if ($versiTerpilih->status_versi === 'draf') onclick="return confirm('Aktifkan versi {{ $versiTerpilih->nama_versi }}? Versi aktif sebelumnya akan diarsipkan.')" @endif>
                             <i data-lucide="check-circle-2" class="h-4 w-4"></i> Aktifkan Versi
                         </button>
                     </form>
@@ -99,16 +99,16 @@
                 @csrf
                 <input type="hidden" name="id_semester" value="{{ $idSemester }}">
                 <div>
-                    <label class="form-label">Nama versi</label>
-                    <input type="text" name="nama_versi" class="form-input" placeholder="Contoh: Jadwal Ganjil 2026/2027" required maxlength="100">
+                    <label class="ds-label">Nama versi</label>
+                    <input type="text" name="nama_versi" class="ds-input" placeholder="Contoh: Jadwal Ganjil 2026/2027" required maxlength="100">
                 </div>
                 <div>
-                    <label class="form-label">Tanggal berlaku</label>
-                    <input type="date" name="tanggal_berlaku" value="{{ now()->toDateString() }}" class="form-input" required>
+                    <label class="ds-label">Tanggal berlaku</label>
+                    <input type="date" name="tanggal_berlaku" value="{{ now()->toDateString() }}" class="ds-input" required>
                 </div>
                 <div class="flex items-end gap-2">
-                    <button type="submit" class="btn-primary">Simpan</button>
-                    <button type="button" class="btn-ghost" @click="bukaVersi = false">Batal</button>
+                    <button type="submit" class="ds-btn ds-btn--primary">Simpan</button>
+                    <button type="button" class="ds-btn ds-btn--ghost" @click="bukaVersi = false">Batal</button>
                 </div>
             </form>
         </div>
@@ -120,20 +120,20 @@
                         Versi ini berstatus {{ $versiTerpilih->status_versi }} dan tidak dapat diubah. Buat revisi sebagai draf baru;
                         seluruh jadwal disalin otomatis.
                     </p>
-                    <button type="button" class="btn-secondary btn-sm shrink-0" @click="bukaRevisi = !bukaRevisi">Buat Revisi</button>
+                    <button type="button" class="ds-btn ds-btn--subtle ds-btn--sm shrink-0" @click="bukaRevisi = !bukaRevisi">Buat Revisi</button>
                 </div>
                 <form x-cloak x-show="bukaRevisi" method="POST" action="{{ route('admin.jadwal.versi.revisi', $versiTerpilih) }}" class="mt-3 grid gap-3 border-t border-ochre-soft pt-3 sm:grid-cols-[1fr_180px_auto]">
                     @csrf
                     <div>
-                        <label class="form-label">Nama versi revisi</label>
-                        <input type="text" name="nama_versi" class="form-input" placeholder="Contoh: Revisi 1 - {{ $versiTerpilih->nama_versi }}" required maxlength="100">
+                        <label class="ds-label">Nama versi revisi</label>
+                        <input type="text" name="nama_versi" class="ds-input" placeholder="Contoh: Revisi 1 - {{ $versiTerpilih->nama_versi }}" required maxlength="100">
                     </div>
                     <div>
-                        <label class="form-label">Tanggal berlaku</label>
-                        <input type="date" name="tanggal_berlaku" value="{{ now()->toDateString() }}" class="form-input" required>
+                        <label class="ds-label">Tanggal berlaku</label>
+                        <input type="date" name="tanggal_berlaku" value="{{ now()->toDateString() }}" class="ds-input" required>
                     </div>
                     <div class="flex items-end">
-                        <button type="submit" class="btn-primary">Buat Revisi</button>
+                        <button type="submit" class="ds-btn ds-btn--primary">Buat Revisi</button>
                     </div>
                 </form>
             </div>
@@ -142,14 +142,14 @@
 </div>
 
 @if (! $versiTerpilih)
-    <div class="card">
+    <div class="ds-card">
         <x-empty judul="Belum ada versi jadwal" pesan="Buat versi jadwal terlebih dahulu, lalu tambahkan mata pelajaran." ikon="calendar-days" />
     </div>
 @elseif ($jadwal->isEmpty())
-    <div class="card">
+    <div class="ds-card">
         <x-empty judul="Belum ada jadwal pada versi ini" pesan="Tambahkan jadwal pelajaran untuk setiap kelas dan hari." ikon="calendar-days">
             @if ($bolehUbah)
-                <a href="{{ route('admin.jadwal.create', ['versi' => $versiTerpilih->id_versi_jadwal]) }}" class="btn-primary btn-sm">Tambah jadwal</a>
+                <a href="{{ route('admin.jadwal.create', ['versi' => $versiTerpilih->id_versi_jadwal]) }}" class="ds-btn ds-btn--primary ds-btn--sm">Tambah jadwal</a>
             @endif
         </x-empty>
     </div>
@@ -157,8 +157,8 @@
     <div class="space-y-5">
         @foreach ($urutanHari as $namaHari)
             @continue (! $kelompok->has($namaHari))
-            <div class="card overflow-hidden">
-                <div class="card-header">
+            <div class="ds-card overflow-hidden">
+                <div class="ds-card__head">
                     <div class="flex items-center gap-2">
                         <span class="grid h-8 w-8 place-items-center rounded-sm bg-moss-soft text-moss">
                             <i data-lucide="calendar" class="h-4 w-4"></i>
@@ -170,8 +170,8 @@
                     </div>
                 </div>
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-line">
-                        <thead class="table-head">
+                    <table class="ds-table min-w-full divide-y divide-line">
+                        <thead>
                             <tr>
                                 <th class="px-5 py-3">Waktu</th>
                                 <th class="px-4 py-3">Mata pelajaran</th>
@@ -193,19 +193,19 @@
                                         <p class="text-sm font-semibold text-ink">{{ $item->mataPelajaran?->nama_mata_pelajaran ?? '—' }}</p>
                                         <p class="text-xs text-ink-muted">{{ $item->mataPelajaran?->kode_mata_pelajaran }}</p>
                                     </td>
-                                    <td class="table-cell">{{ $item->kelas?->nama_kelas ?? '—' }}</td>
-                                    <td class="table-cell">{{ $item->guru?->nama_lengkap ?? '—' }}</td>
-                                    <td class="table-cell">{{ $item->ruang_kelas ?: '—' }}</td>
+                                    <td>{{ $item->kelas?->nama_kelas ?? '—' }}</td>
+                                    <td>{{ $item->guru?->nama_lengkap ?? '—' }}</td>
+                                    <td>{{ $item->ruang_kelas ?: '—' }}</td>
                                     <td class="px-4 py-3">
                                         <x-badge :teks="$item->status_jadwal === 'aktif' ? 'Aktif' : 'Nonaktif'" :warna="$item->status_jadwal === 'aktif' ? 'bg-moss-soft text-moss ring-moss/20' : 'bg-paper-deep text-ink-soft ring-ink-muted/20'" />
                                     </td>
                                     <td class="px-5 py-3 text-right">
                                         @if ($bolehUbah)
                                             <div class="flex items-center justify-end gap-1">
-                                                <a href="{{ route('admin.jadwal.edit', $item) }}" class="btn-ghost btn-sm" title="Ubah"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></a>
+                                                <a href="{{ route('admin.jadwal.edit', $item) }}" class="ds-btn ds-btn--ghost ds-btn--sm" title="Ubah"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></a>
                                                 <form method="POST" action="{{ route('admin.jadwal.status', $item) }}">
                                                     @csrf
-                                                    <button type="submit" class="btn-ghost btn-sm" title="{{ $item->status_jadwal === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }}">
+                                                    <button type="submit" class="ds-btn ds-btn--ghost ds-btn--sm" title="{{ $item->status_jadwal === 'aktif' ? 'Nonaktifkan' : 'Aktifkan' }}">
                                                         <i data-lucide="{{ $item->status_jadwal === 'aktif' ? 'toggle-right' : 'toggle-left' }}" class="h-3.5 w-3.5"></i>
                                                     </button>
                                                 </form>

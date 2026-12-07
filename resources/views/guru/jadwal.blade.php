@@ -7,16 +7,16 @@
 
 @section('konten')
 @if (! $semester)
-    <div class="card mb-6">
+    <div class="ds-card mb-6">
         <x-empty judul="Belum ada semester aktif" pesan="Hubungi admin untuk mengaktifkan semester. Jadwal guru hanya tampil pada periode yang aktif." ikon="calendar-clock" />
     </div>
 @endif
 
-<form method="GET" action="{{ route('guru.jadwal.index') }}" class="card mb-6">
-    <div class="card-body flex flex-wrap items-end gap-3">
+<form method="GET" action="{{ route('guru.jadwal.index') }}" class="ds-card mb-6">
+    <div class="flex flex-wrap items-end gap-3">
         <div class="min-w-[240px] flex-1">
-            <label for="semester" class="form-label">Periode</label>
-            <select id="semester" name="semester" class="form-select">
+            <label for="semester" class="ds-label">Periode</label>
+            <select id="semester" name="semester" class="ds-select">
                 @foreach ($semesterList as $item)
                     <option value="{{ $item->id_semester }}" @selected((string) $idSemester === (string) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} · {{ $item->tahunAjaran?->nama_tahun_ajaran }}
@@ -24,22 +24,22 @@
                 @endforeach
             </select>
         </div>
-        <button type="submit" class="btn-secondary">Tampilkan</button>
-        <a href="{{ route('guru.jadwal.index') }}" class="btn-ghost">Periode aktif</a>
+        <button type="submit" class="ds-btn ds-btn--subtle">Tampilkan</button>
+        <a href="{{ route('guru.jadwal.index') }}" class="ds-btn ds-btn--ghost">Periode aktif</a>
     </div>
 </form>
 
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="space-y-5 xl:col-span-2">
         @if ($jadwal->isEmpty())
-            <div class="card">
+            <div class="ds-card">
                 <x-empty judul="Belum ada jadwal mengajar" :pesan="'Jadwal untuk '.$labelPeriode.' belum tersedia. Pilih periode lain atau hubungi admin.'" ikon="calendar-days" />
             </div>
         @else
             @foreach ($urutanHari as $hari)
                 @continue (! $jadwal->has($hari))
-                <div class="card overflow-hidden">
-                    <div class="card-header">
+                <div class="ds-card overflow-hidden">
+                    <div class="ds-card__head">
                         <div class="flex items-center gap-2">
                             <span class="grid h-8 w-8 place-items-center rounded-sm bg-moss-soft text-moss">
                                 <i data-lucide="calendar" class="h-4 w-4"></i>
@@ -72,8 +72,8 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Piket semester ini</p>
                     <p class="mt-0.5 text-xs text-ink-muted">Hari penugasan piket Anda.</p>
@@ -95,18 +95,18 @@
                                     {{ $item->tanggal_berakhir?->format('d/m/Y') ?? 'sekarang' }}
                                 </p>
                             </div>
-                            <a href="{{ route('guru.piket.index') }}" class="btn-ghost btn-sm">Buka</a>
+                            <a href="{{ route('guru.piket.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Buka</a>
                         </li>
                     @endforeach
                 </ul>
             @endif
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Informasi</p>
             </div>
-            <div class="card-body space-y-2 text-xs text-ink-soft">
+            <div class="space-y-2 text-xs text-ink-soft">
                 <p class="flex gap-2"><i data-lucide="calendar-clock" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted"></i> Jadwal hanya ditampilkan untuk semester aktif dan penugasan guru yang masih berlaku.</p>
                 <p class="flex gap-2"><i data-lucide="info" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted"></i> Jendela absensi terbuka 15 menit sebelum pelajaran berakhir.</p>
                 <p class="flex gap-2"><i data-lucide="scan-line" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink-muted"></i> Scanner QR hanya aktif pada jendela waktu yang sama.</p>

@@ -29,11 +29,11 @@
         src="{{ $urlFoto }}"
         alt="Foto {{ $namaTampil }}"
         loading="lazy"
-        class="shrink-0 theme-avatar {{ $ukuranKelas }} {{ $kelas }}"
+        class="shrink-0 rounded-full object-cover {{ $ukuranKelas }} {{ $kelas }}"
     >
 @else
     <span
         aria-hidden="true"
-        class="inline-grid shrink-0 place-items-center theme-avatar font-sans font-semibold {{ $ukuranKelas }} {{ $kelas }}"
+        class="inline-grid shrink-0 place-items-center rounded-full bg-accent font-sans font-semibold text-white {{ $ukuranKelas }} {{ $kelas }}"
     >{{ $inisial }}</span>
 @endif

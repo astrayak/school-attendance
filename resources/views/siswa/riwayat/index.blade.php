@@ -6,16 +6,16 @@
 @endsection
 
 @section('aksi')
-    <a href="{{ route('siswa.rekap.harian') }}" class="btn-secondary btn-sm"><i data-lucide="calendar-check" class="h-4 w-4"></i> Rekap Harian</a>
+    <a href="{{ route('siswa.rekap.harian') }}" class="ds-btn ds-btn--subtle ds-btn--sm"><i data-lucide="calendar-check" class="h-4 w-4"></i> Rekap Harian</a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('siswa.riwayat.index') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[210px_160px_160px_1fr_auto]">
             <div>
-                <label for="semester" class="form-label">Periode</label>
-                <select id="semester" name="semester" class="form-select">
+                <label for="semester" class="ds-label">Periode</label>
+                <select id="semester" name="semester" class="ds-select">
                     <option value="0" @selected(! $semester)>Semua periode (tanggal)</option>
                     @foreach ($semesterList as $item)
                         <option value="{{ $item->id_semester }}" @selected((string) $idSemester === (string) $item->id_semester)>
@@ -25,16 +25,16 @@
                 </select>
             </div>
             <div>
-                <label for="dari" class="form-label">Dari tanggal</label>
-                <input type="date" id="dari" name="dari" value="{{ $dari->toDateString() }}" class="form-input">
+                <label for="dari" class="ds-label">Dari tanggal</label>
+                <input type="date" id="dari" name="dari" value="{{ $dari->toDateString() }}" class="ds-input">
             </div>
             <div>
-                <label for="sampai" class="form-label">Sampai tanggal</label>
-                <input type="date" id="sampai" name="sampai" value="{{ $sampai->toDateString() }}" class="form-input">
+                <label for="sampai" class="ds-label">Sampai tanggal</label>
+                <input type="date" id="sampai" name="sampai" value="{{ $sampai->toDateString() }}" class="ds-input">
             </div>
             <div>
-                <label for="status" class="form-label">Status</label>
-                <select id="status" name="status" class="form-select">
+                <label for="status" class="ds-label">Status</label>
+                <select id="status" name="status" class="ds-select">
                     <option value="">Semua status</option>
                     @foreach (\App\Support\Status::KEHADIRAN as $nilai => $label)
                         <option value="{{ $nilai }}" @selected($status === $nilai)>{{ $label }}</option>
@@ -42,8 +42,8 @@
                 </select>
             </div>
             <div class="flex items-end gap-2">
-                <button type="submit" class="btn-secondary">Terapkan</button>
-                <a href="{{ route('siswa.riwayat.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Terapkan</button>
+                <a href="{{ route('siswa.riwayat.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
         <p class="mt-3 text-xs text-ink-muted">
@@ -66,21 +66,21 @@
     <x-stat-card label="Total Catatan" :nilai="$ringkasan['total']" ikon="list-checks" warna="slate" />
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">{{ $catatan->total() }} catatan ditemukan</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $dari->locale('id')->translatedFormat('d F Y') }} – {{ $sampai->locale('id')->translatedFormat('d F Y') }}</p>
         </div>
-        <a href="{{ route('siswa.rekap.mapel') }}" class="btn-ghost btn-sm">Rekap Mapel</a>
+        <a href="{{ route('siswa.rekap.mapel') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Rekap Mapel</a>
     </div>
 
     @if ($catatan->isEmpty())
         <x-empty judul="Tidak ada catatan" pesan="Tidak ada absensi pada rentang tanggal dan status ini." ikon="history" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Tanggal</th>
                         <th class="px-4 py-3">Mata pelajaran</th>
@@ -104,12 +104,12 @@
                                     <p class="mt-0.5 max-w-xs truncate text-xs text-ink-muted" title="{{ $baris->keterangan }}">{{ $baris->keterangan }}</p>
                                 @endif
                             </td>
-                            <td class="table-cell">{{ $baris->sesiAbsensi?->jadwal?->kelas?->nama_kelas ?? '—' }}</td>
-                            <td class="table-cell">{{ $baris->sesiAbsensi?->guruPelaksana?->nama_lengkap ?? $baris->sesiAbsensi?->guruPenanggungJawab?->nama_lengkap ?? '—' }}</td>
+                            <td>{{ $baris->sesiAbsensi?->jadwal?->kelas?->nama_kelas ?? '—' }}</td>
+                            <td>{{ $baris->sesiAbsensi?->guruPelaksana?->nama_lengkap ?? $baris->sesiAbsensi?->guruPenanggungJawab?->nama_lengkap ?? '—' }}</td>
                             <td class="px-4 py-3"><x-status :status="$baris->status_kehadiran" kelompok="KEHADIRAN" /></td>
-                            <td class="table-cell">{{ \App\Support\Status::label('METODE', $baris->metode_absensi) }}</td>
+                            <td>{{ \App\Support\Status::label('METODE', $baris->metode_absensi) }}</td>
                             <td class="px-5 py-3 text-right">
-                                <a href="{{ route('siswa.riwayat.show', $baris) }}" class="btn-secondary btn-sm">Detail</a>
+                                <a href="{{ route('siswa.riwayat.show', $baris) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Detail</a>
                             </td>
                         </tr>
                     @endforeach

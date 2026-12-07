@@ -4,45 +4,45 @@
 @section('deskripsi', 'Riwayat tindakan pembaruan dan error terbaru untuk memudahkan penelusuran masalah.')
 
 @section('aksi')
-    <a href="{{ route('sistem.pembaruan.index') }}" class="btn-secondary btn-sm">
+    <a href="{{ route('sistem.pembaruan.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="refresh-cw" class="h-4 w-4"></i> Pembaruan Sistem
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('sistem.troubleshooting.index') }}" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-            <select name="status" class="form-select">
+            <select name="status" class="ds-select">
                 <option value="">Semua status</option>
                 @foreach (['berhasil' => 'Berhasil', 'gagal' => 'Gagal', 'sebagian' => 'Sebagian'] as $nilai => $label)
                     <option value="{{ $nilai }}" @selected($status === $nilai)>{{ $label }}</option>
                 @endforeach
             </select>
-            <select name="jenis" class="form-select">
+            <select name="jenis" class="ds-select">
                 <option value="">Semua tindakan</option>
                 @foreach ($opsi as $kunci => $item)
                     <option value="{{ $kunci }}" @selected($jenis === $kunci)>{{ $item['label'] }}</option>
                 @endforeach
             </select>
             <div>
-                <label class="form-label text-xs">Dari tanggal</label>
-                <input type="date" name="dari" value="{{ $dari->toDateString() }}" class="form-input">
+                <label class="ds-label text-xs">Dari tanggal</label>
+                <input type="date" name="dari" value="{{ $dari->toDateString() }}" class="ds-input">
             </div>
             <div>
-                <label class="form-label text-xs">Sampai tanggal</label>
-                <input type="date" name="sampai" value="{{ $sampai->toDateString() }}" class="form-input">
+                <label class="ds-label text-xs">Sampai tanggal</label>
+                <input type="date" name="sampai" value="{{ $sampai->toDateString() }}" class="ds-input">
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="btn-secondary">Filter</button>
-                <a href="{{ route('sistem.troubleshooting.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Filter</button>
+                <a href="{{ route('sistem.troubleshooting.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
     </div>
 </div>
 
-<div class="card mb-6 overflow-hidden">
-    <div class="card-header">
+<div class="ds-card mb-6 overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Riwayat pembaruan</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $riwayat->total() }} tindakan ditemukan · {{ $dari->format('d/m/Y') }} – {{ $sampai->format('d/m/Y') }}</p>
@@ -53,8 +53,8 @@
         <x-empty judul="Tidak ada riwayat" pesan="Ubah filter atau jalankan pembaruan terlebih dahulu." ikon="history" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Waktu</th>
                         <th class="px-4 py-3">Tindakan</th>
@@ -99,8 +99,8 @@
     @endif
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Log error terbaru</p>
             <p class="mt-0.5 text-xs text-ink-muted">Ringkasan error terakhir dari storage/logs/laravel.log.</p>

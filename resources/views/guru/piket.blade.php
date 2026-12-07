@@ -4,7 +4,7 @@
 @section('deskripsi', 'Pantau sesi yang belum diisi dan ambil alih bila guru pengampu berhalangan.')
 
 @section('aksi')
-    <a href="{{ route('guru.scanner.index') }}" class="btn-secondary btn-sm"><i data-lucide="scan-line" class="h-4 w-4"></i> Scanner</a>
+    <a href="{{ route('guru.scanner.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm"><i data-lucide="scan-line" class="h-4 w-4"></i> Scanner</a>
 @endsection
 
 @section('konten')
@@ -36,8 +36,8 @@
     <x-stat-card label="Diambil Alih" :nilai="$statistik['diambil_alih']" ikon="hand-helping" warna="violet" keterangan="Oleh Anda hari ini" />
 </div>
 
-<div class="card mb-6 overflow-hidden">
-    <div class="card-header">
+<div class="ds-card mb-6 overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Sesi belum ditangani</p>
             <p class="mt-0.5 text-xs text-ink-muted">Sesi tanpa guru pelaksana atau yang masih menjadi tanggung jawab Anda.</p>
@@ -77,7 +77,7 @@
                         <div class="flex items-center gap-2">
                             <x-status :status="$item->status_sesi" kelompok="SESI" />
                             @if ($terbuka)
-                                <button type="button" class="btn-primary btn-sm" @click="buka = !buka" x-text="buka ? 'Tutup' : 'Ambil Alih'">Ambil Alih</button>
+                                <button type="button" class="ds-btn ds-btn--primary ds-btn--sm" @click="buka = !buka" x-text="buka ? 'Tutup' : 'Ambil Alih'">Ambil Alih</button>
                             @else
                                 <span class="inline-flex items-center gap-1.5 rounded-sm bg-paper-deep px-2.5 py-1 text-xs font-medium text-ink-muted">
                                     <i data-lucide="lock" class="h-3.5 w-3.5"></i> Di luar jendela
@@ -90,18 +90,18 @@
                         <form x-cloak x-show="buka" x-transition method="POST" action="{{ route('guru.piket.ambil-alih', $item) }}" class="mt-4 grid gap-3 rounded-sm border border-line bg-paper/70 p-4 sm:grid-cols-[1fr_200px_auto]">
                             @csrf
                             <div>
-                                <label for="alasan-{{ $item->id_sesi_absensi }}" class="form-label">Alasan pengambilalihan <span class="text-clay">*</span></label>
-                                <input type="text" id="alasan-{{ $item->id_sesi_absensi }}" name="alasan" class="form-input" required minlength="5" maxlength="255" placeholder="Contoh: guru pengampu berhalangan hadir">
+                                <label for="alasan-{{ $item->id_sesi_absensi }}" class="ds-label">Alasan pengambilalihan <span class="text-clay">*</span></label>
+                                <input type="text" id="alasan-{{ $item->id_sesi_absensi }}" name="alasan" class="ds-input" required minlength="5" maxlength="255" placeholder="Contoh: guru pengampu berhalangan hadir">
                             </div>
                             <div>
-                                <label for="tujuan-{{ $item->id_sesi_absensi }}" class="form-label">Lanjut ke</label>
-                                <select id="tujuan-{{ $item->id_sesi_absensi }}" name="tujuan" class="form-select">
+                                <label for="tujuan-{{ $item->id_sesi_absensi }}" class="ds-label">Lanjut ke</label>
+                                <select id="tujuan-{{ $item->id_sesi_absensi }}" name="tujuan" class="ds-select">
                                     <option value="absensi">Pengisian manual</option>
                                     <option value="scanner">Scanner QR</option>
                                 </select>
                             </div>
                             <div class="flex items-end">
-                                <button type="submit" class="btn-primary w-full" onclick="return confirm('Ambil alih sesi ini? Guru pengampu akan menerima notifikasi.')">
+                                <button type="submit" class="ds-btn ds-btn--primary w-full" onclick="return confirm('Ambil alih sesi ini? Guru pengampu akan menerima notifikasi.')">
                                     <i data-lucide="hand-helping" class="h-4 w-4"></i> Konfirmasi
                                 </button>
                             </div>
@@ -113,21 +113,21 @@
     @endif
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Sesi yang Anda ambil alih</p>
             <p class="mt-0.5 text-xs text-ink-muted">Sesi hari ini dengan pelaksana Anda setelah pengambilalihan.</p>
         </div>
-        <a href="{{ route('guru.sesi.index') }}" class="btn-ghost btn-sm">Semua Sesi</a>
+        <a href="{{ route('guru.sesi.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Semua Sesi</a>
     </div>
 
     @if ($sesiDiambil->isEmpty())
         <x-empty judul="Belum ada pengambilalihan" pesan="Sesi yang Anda ambil alih hari ini akan tercantum di sini." ikon="hand-helping" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Waktu</th>
                         <th class="px-4 py-3">Kelas & mapel</th>
@@ -147,13 +147,13 @@
                                 <p class="text-sm font-semibold text-ink">{{ $item->jadwal?->mataPelajaran?->nama_mata_pelajaran ?? '—' }}</p>
                                 <p class="text-xs text-ink-muted">{{ $item->jadwal?->kelas?->nama_kelas }}</p>
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 <p>{{ $item->diambil_alih_pada?->format('H:i') ?? '—' }}</p>
                                 <p class="max-w-xs truncate text-xs text-ink-muted" title="{{ $item->alasan_pengambilalihan }}">{{ $item->alasan_pengambilalihan ?: '—' }}</p>
                             </td>
                             <td class="px-4 py-3"><x-status :status="$item->status_sesi" kelompok="SESI" /></td>
                             <td class="px-5 py-3 text-right">
-                                <a href="{{ route('guru.sesi.show', $item) }}" class="btn-secondary btn-sm">Detail</a>
+                                <a href="{{ route('guru.sesi.show', $item) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Detail</a>
                             </td>
                         </tr>
                     @endforeach

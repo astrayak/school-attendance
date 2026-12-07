@@ -4,7 +4,7 @@
 @section('deskripsi', $guru->nama_lengkap . ' · NIP ' . ($guru->nip ?: '—'))
 
 @section('aksi')
-    <a href="{{ route('admin.guru.show', $guru) }}" class="btn-ghost btn-sm">
+    <a href="{{ route('admin.guru.show', $guru) }}" class="ds-btn ds-btn--ghost ds-btn--sm">
         <i data-lucide="arrow-left" class="h-4 w-4"></i> Kembali
     </a>
 @endsection

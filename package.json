@@ -25,6 +25,6 @@
         "alpinejs": "^3.17.5",
         "lucide": "^1.76.0",
         "qr-scanner": "^1.4.2",
-        "shared-tailwind": "github:erpan33/shared-tailwind"
+        "shared-tailwind": "github:astrayak/shared-tailwind-siakad#eeaa0d7ac29a15883ffd298867ef5f5364dfb7e2"
     }
 }

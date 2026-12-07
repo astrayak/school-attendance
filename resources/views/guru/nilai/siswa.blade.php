@@ -4,7 +4,7 @@
 @section('deskripsi', $kelas->nama_kelas.' · '.ucfirst($semester->nama_semester).' '.$semester->tahunAjaran?->nama_tahun_ajaran)
 
 @section('aksi')
-    <a href="{{ route('guru.nilai.rekap', ['semester' => $semester->id_semester]) }}" class="btn-secondary btn-sm">
+    <a href="{{ route('guru.nilai.rekap', ['semester' => $semester->id_semester]) }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="arrow-left" class="h-4 w-4"></i> Rekap
     </a>
 @endsection
@@ -20,15 +20,15 @@
     <x-stat-card label="KKM" :nilai="rtrim(rtrim(number_format((float) $kkm, 2, ',', '.'), '0'), ',')" ikon="target" warna="ochre" />
 </div>
 
-<div class="card mt-6">
-    <div class="card-body flex flex-wrap items-center gap-3">
+<div class="ds-card mt-6">
+    <div class="flex flex-wrap items-center gap-3">
         <x-avatar :nama="$siswa->nama_lengkap" ukuran="lg" />
         <div>
             <p class="font-serif text-lg font-semibold text-ink">{{ $siswa->nama_lengkap }}</p>
             <p class="mt-0.5 font-mono text-[11px] text-ink-muted">NIS {{ $siswa->nis }} · {{ $kelas->nama_kelas }}</p>
         </div>
         <form method="GET" action="{{ route('guru.nilai.siswa', $siswa) }}" class="ml-auto">
-            <select name="semester" class="form-select !py-1.5 !text-xs" onchange="this.form.submit()">
+            <select name="semester" class="ds-select !py-1.5 !text-xs" onchange="this.form.submit()">
                 @foreach ($semesterList as $item)
                     <option value="{{ $item->id_semester }}" @selected((string) $semester->id_semester === (string) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} {{ $item->tahunAjaran?->nama_tahun_ajaran }}
@@ -41,8 +41,8 @@
 
 @forelse ($daftar as $item)
     @php($baris = $item['ringkasan'])
-    <div class="card mt-5">
-        <div class="card-header">
+    <div class="ds-card mt-5">
+        <div class="ds-card__head">
             <div>
                 <p class="text-sm font-semibold text-ink">{{ $item['mata_pelajaran']->nama_mata_pelajaran }}</p>
                 <p class="mt-0.5 text-xs text-ink-muted">
@@ -62,8 +62,8 @@
             </div>
         </div>
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-4 py-2.5">Komponen</th>
                         <th class="px-3 py-2.5">Penilaian</th>
@@ -111,7 +111,7 @@
         </div>
     </div>
 @empty
-    <div class="card mt-6">
+    <div class="ds-card mt-6">
         <x-empty judul="Belum ada data nilai" pesan="Belum ada penilaian pada kelas dan semester ini." ikon="graduation-cap" />
     </div>
 @endforelse

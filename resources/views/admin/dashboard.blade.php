@@ -4,7 +4,7 @@
 @section('deskripsi', now()->locale('id')->translatedFormat('l, d F Y') . ' · ringkasan operasional sekolah hari ini.')
 
 @section('aksi')
-    <a href="{{ route('admin.sesi.index') }}" class="btn-primary btn-sm">
+    <a href="{{ route('admin.sesi.index') }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="list-checks" class="h-4 w-4"></i>
         Sesi Hari Ini
     </a>
@@ -25,11 +25,11 @@
                 Pantau sesi absensi, konfirmasi pembelajaran, dan kepatuhan jadwal. Setiap tindakan tercatat pada log aktivitas.
             </p>
             <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                <a href="{{ route('admin.siswa.create') }}" class="btn-primary btn-sm">
+                <a href="{{ route('admin.siswa.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">
                     <i data-lucide="user-plus" class="h-3.5 w-3.5"></i> Tambah siswa
                 </a>
-                <a href="{{ route('admin.jadwal.index') }}" class="link-quiet text-[12px]">Kelola jadwal</a>
-                <a href="{{ route('admin.laporan.index') }}" class="link-quiet text-[12px]">Lihat laporan</a>
+                <a href="{{ route('admin.jadwal.index') }}" class="font-semibold text-accent hover:underline text-[12px]">Kelola jadwal</a>
+                <a href="{{ route('admin.laporan.index') }}" class="font-semibold text-accent hover:underline text-[12px]">Lihat laporan</a>
             </div>
         </div>
 
@@ -41,7 +41,7 @@
                 ['Perlu periksa', $ringkasan['perlu_pemeriksaan']],
             ] as $i => $sel)
                 <div class="px-5 py-4 {{ $i < 2 ? 'border-b border-line' : '' }} {{ $i % 2 === 0 ? 'border-r border-line' : '' }}">
-                    <dt class="kicker">{{ $sel[0] }}</dt>
+                    <dt class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">{{ $sel[0] }}</dt>
                     <dd class="mt-1.5 font-serif text-[28px] font-semibold leading-none tabular-nums tracking-tight text-ink">{{ $sel[1] }}</dd>
                 </div>
             @endforeach
@@ -57,13 +57,13 @@
 </div>
 
 <div class="mt-5 grid gap-5 xl:grid-cols-3">
-    <div class="card xl:col-span-2">
-        <div class="card-header">
+    <div class="ds-card xl:col-span-2">
+        <div class="ds-card__head">
             <div>
-                <h3 class="section-title">Sesi yang membutuhkan perhatian</h3>
+                <h3 class="ds-card__title">Sesi yang membutuhkan perhatian</h3>
                 <p class="mt-0.5 text-[12px] text-ink-muted">Sesi belum diisi atau masih menunggu konfirmasi hari ini.</p>
             </div>
-            <a href="{{ route('admin.sesi.index') }}" class="btn-ghost btn-sm">
+            <a href="{{ route('admin.sesi.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">
                 Semua sesi <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
             </a>
         </div>
@@ -97,14 +97,14 @@
         @endif
     </div>
 
-    <div class="card">
-        <div class="card-header">
+    <div class="ds-card">
+        <div class="ds-card__head">
             <div>
-                <h3 class="section-title">Kehadiran 7 hari</h3>
+                <h3 class="ds-card__title">Kehadiran 7 hari</h3>
                 <p class="mt-0.5 text-[12px] text-ink-muted">Persentase hadir dari total catatan harian.</p>
             </div>
         </div>
-        <div class="card-body space-y-4">
+        <div class="space-y-4">
             @foreach ($grafik as $hari)
                 @php
                     $totalHari = $hari['hadir'] + $hari['izin'] + $hari['sakit'] + $hari['alpha'] + $hari['belum'];
@@ -115,8 +115,8 @@
                         <span class="text-[12px] font-bold text-ink-soft">{{ $hari['label'] }} <span class="font-mono text-[10px] font-normal text-ink-muted">{{ \Carbon\Carbon::parse($hari['tanggal'])->format('d/m') }}</span></span>
                         <span class="font-mono text-[10px] tabular-nums text-ink-muted">{{ $hari['hadir'] }}/{{ $totalHari }} · {{ $persen }}%</span>
                     </div>
-                    <div class="progress-track">
-                        <div class="progress-bar bg-moss" style="width: {{ $persen }}%"></div>
+                    <div class="h-2 overflow-hidden rounded-full bg-line">
+                        <div class="h-full rounded-full bg-moss" style="width: {{ $persen }}%"></div>
                     </div>
                 </div>
             @endforeach
@@ -125,13 +125,13 @@
 </div>
 
 <div class="mt-5 grid gap-5 xl:grid-cols-3">
-    <div class="card xl:col-span-2">
-        <div class="card-header">
+    <div class="ds-card xl:col-span-2">
+        <div class="ds-card__head">
             <div>
-                <h3 class="section-title">Aktivitas terbaru</h3>
+                <h3 class="ds-card__title">Aktivitas terbaru</h3>
                 <p class="mt-0.5 text-[12px] text-ink-muted">Jejak tindakan pengguna pada sistem.</p>
             </div>
-            <a href="{{ route('admin.log.index') }}" class="btn-ghost btn-sm">Lihat log</a>
+            <a href="{{ route('admin.log.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Lihat log</a>
         </div>
         @if ($logTerbaru->isEmpty())
             <x-empty judul="Belum ada aktivitas" ikon="history" />
@@ -154,11 +154,11 @@
         @endif
     </div>
 
-    <div class="card">
-        <div class="card-header">
-            <h3 class="section-title">Konfirmasi hari ini</h3>
+    <div class="ds-card">
+        <div class="ds-card__head">
+            <h3 class="ds-card__title">Konfirmasi hari ini</h3>
         </div>
-        <div class="card-body">
+        <div>
             <dl class="divide-y divide-line border-y border-line">
                 @foreach ([
                     ['Menunggu konfirmasi', $ringkasan['menunggu_konfirmasi'], 'text-ochre'],
@@ -173,7 +173,7 @@
                 @endforeach
             </dl>
 
-            <a href="{{ route('admin.petugas-konfirmasi.index') }}" class="btn-secondary mt-5 w-full">
+            <a href="{{ route('admin.petugas-konfirmasi.index') }}" class="ds-btn ds-btn--subtle mt-5 w-full">
                 <i data-lucide="user-check" class="h-4 w-4"></i>
                 Atur petugas konfirmasi
             </a>

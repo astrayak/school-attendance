@@ -6,16 +6,16 @@
 @endsection
 
 @section('aksi')
-    <a href="{{ route('siswa.rekap.harian') }}" class="btn-secondary btn-sm"><i data-lucide="calendar-check" class="h-4 w-4"></i> Rekap Harian</a>
+    <a href="{{ route('siswa.rekap.harian') }}" class="ds-btn ds-btn--subtle ds-btn--sm"><i data-lucide="calendar-check" class="h-4 w-4"></i> Rekap Harian</a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('siswa.rekap.mapel') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[210px_160px_160px_1fr_auto]">
             <div>
-                <label for="semester" class="form-label">Periode</label>
-                <select id="semester" name="semester" class="form-select">
+                <label for="semester" class="ds-label">Periode</label>
+                <select id="semester" name="semester" class="ds-select">
                     <option value="0" @selected(! $semester)>Semua periode (tanggal)</option>
                     @foreach ($semesterList as $item)
                         <option value="{{ $item->id_semester }}" @selected((string) $idSemester === (string) $item->id_semester)>
@@ -25,16 +25,16 @@
                 </select>
             </div>
             <div>
-                <label for="dari" class="form-label">Dari tanggal</label>
-                <input type="date" id="dari" name="dari" value="{{ $dari->toDateString() }}" class="form-input">
+                <label for="dari" class="ds-label">Dari tanggal</label>
+                <input type="date" id="dari" name="dari" value="{{ $dari->toDateString() }}" class="ds-input">
             </div>
             <div>
-                <label for="sampai" class="form-label">Sampai tanggal</label>
-                <input type="date" id="sampai" name="sampai" value="{{ $sampai->toDateString() }}" class="form-input">
+                <label for="sampai" class="ds-label">Sampai tanggal</label>
+                <input type="date" id="sampai" name="sampai" value="{{ $sampai->toDateString() }}" class="ds-input">
             </div>
             <div>
-                <label for="mapel" class="form-label">Mata pelajaran</label>
-                <select id="mapel" name="mapel" class="form-select">
+                <label for="mapel" class="ds-label">Mata pelajaran</label>
+                <select id="mapel" name="mapel" class="ds-select">
                     <option value="">Semua mata pelajaran</option>
                     @foreach ($mataPelajaran as $item)
                         <option value="{{ $item->id_mata_pelajaran }}" @selected((string) request('mapel') === (string) $item->id_mata_pelajaran)>{{ $item->nama_mata_pelajaran }}</option>
@@ -42,8 +42,8 @@
                 </select>
             </div>
             <div class="flex items-end gap-2">
-                <button type="submit" class="btn-secondary">Terapkan</button>
-                <a href="{{ route('siswa.rekap.mapel') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Terapkan</button>
+                <a href="{{ route('siswa.rekap.mapel') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
         <p class="mt-3 text-xs text-ink-muted">
@@ -61,7 +61,7 @@
 <div class="mb-5 border border-line border-l-2 border-l-accent bg-surface px-6 py-6">
     <div class="flex flex-wrap items-end justify-between gap-6">
         <div>
-            <p class="kicker">Rekap mapel</p>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Rekap mapel</p>
             <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink">{{ $siswa->nama_lengkap }}</h2>
             <p class="mt-1 text-[12.5px] text-ink-muted">
                 {{ $kelas?->nama_kelas ?? 'Tanpa kelas' }} ·
@@ -74,12 +74,12 @@
         <div class="flex items-center gap-5">
             <div class="text-right">
                 <p class="font-serif text-[28px] font-semibold leading-none tabular-nums text-ink">{{ number_format($persentase, 1, ',', '.') }}%</p>
-                <p class="kicker mt-1.5">Kehadiran</p>
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted mt-1.5">Kehadiran</p>
             </div>
             <div class="h-12 w-px bg-line"></div>
             <div class="text-right">
                 <p class="font-serif text-[28px] font-semibold leading-none tabular-nums text-ink">{{ $total['pertemuan'] }}</p>
-                <p class="kicker mt-1.5">Pertemuan</p>
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted mt-1.5">Pertemuan</p>
             </div>
         </div>
     </div>
@@ -94,8 +94,8 @@
     <x-stat-card label="Pertemuan" :nilai="$total['pertemuan']" ikon="calendar-days" warna="violet" />
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Rincian per mata pelajaran</p>
             <p class="mt-0.5 text-xs text-ink-muted">Sesi yang belum diisi tidak dihitung sebagai alpha, tetapi tetap tercatat pada kolom belum diisi.</p>
@@ -106,8 +106,8 @@
         <x-empty judul="Belum ada data" pesan="Belum ada sesi pembelajaran yang selesai pada rentang tanggal ini." ikon="bar-chart-3" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Mata pelajaran</th>
                         <th class="px-3 py-3 text-center">Pertemuan</th>

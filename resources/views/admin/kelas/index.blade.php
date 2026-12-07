@@ -4,37 +4,37 @@
 @section('deskripsi', 'Kelola rombongan belajar, wali kelas, dan jumlah siswa aktif.')
 
 @section('aksi')
-    <a href="{{ route('admin.kelas.create') }}" class="btn-primary btn-sm">
+    <a href="{{ route('admin.kelas.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="plus" class="h-4 w-4"></i> Tambah Kelas
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('admin.kelas.index') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_220px_auto]">
             <div class="relative">
                 <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-ink-muted">
                     <i data-lucide="search" class="h-4 w-4"></i>
                 </span>
-                <input type="search" name="q" value="{{ $pencarian }}" class="form-input pl-9" placeholder="Cari nama kelas...">
+                <input type="search" name="q" value="{{ $pencarian }}" class="ds-input pl-9!" placeholder="Cari nama kelas...">
             </div>
-            <select name="tahun" class="form-select">
+            <select name="tahun" class="ds-select">
                 <option value="">Semua tahun ajaran</option>
                 @foreach ($tahunAjaran as $tahun)
                     <option value="{{ $tahun->id_tahun_ajaran }}" @selected((string) $idTahun === (string) $tahun->id_tahun_ajaran)>{{ $tahun->nama_tahun_ajaran }}</option>
                 @endforeach
             </select>
             <div class="flex gap-2">
-                <button type="submit" class="btn-secondary">Filter</button>
-                <a href="{{ route('admin.kelas.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Filter</button>
+                <a href="{{ route('admin.kelas.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
     </div>
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Daftar kelas</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $kelas->total() }} kelas ditemukan</p>
@@ -43,12 +43,12 @@
 
     @if ($kelas->isEmpty())
         <x-empty judul="Belum ada kelas" pesan="Tambahkan kelas untuk mulai menyusun jadwal." ikon="school">
-            <a href="{{ route('admin.kelas.create') }}" class="btn-primary btn-sm">Tambah kelas</a>
+            <a href="{{ route('admin.kelas.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">Tambah kelas</a>
         </x-empty>
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Kelas</th>
                         <th class="px-4 py-3">Tahun ajaran</th>
@@ -65,14 +65,14 @@
                                 <p class="text-sm font-semibold text-ink">{{ $item->nama_kelas }}</p>
                                 <p class="text-xs text-ink-muted">Tingkat {{ $item->tingkat }}{{ $item->jurusan ? ' · '.$item->jurusan : '' }}</p>
                             </td>
-                            <td class="table-cell">{{ $item->tahunAjaran?->nama_tahun_ajaran ?? '—' }}</td>
-                            <td class="table-cell">{{ $item->waliKelas?->nama_lengkap ?? 'Belum ditentukan' }}</td>
-                            <td class="table-cell text-center">{{ $item->jumlah_siswa }}</td>
+                            <td>{{ $item->tahunAjaran?->nama_tahun_ajaran ?? '—' }}</td>
+                            <td>{{ $item->waliKelas?->nama_lengkap ?? 'Belum ditentukan' }}</td>
+                            <td class="text-center">{{ $item->jumlah_siswa }}</td>
                             <td class="px-4 py-3">
                                 <x-badge :teks="ucfirst($item->status_kelas)" :warna="$item->status_kelas === 'aktif' ? 'bg-moss-soft text-moss ring-moss/20' : 'bg-paper-deep text-ink-soft ring-ink-muted/20'" />
                             </td>
                             <td class="px-4 py-3 text-right">
-                                <a href="{{ route('admin.kelas.edit', $item) }}" class="btn-ghost btn-sm" title="Ubah">
+                                <a href="{{ route('admin.kelas.edit', $item) }}" class="ds-btn ds-btn--ghost ds-btn--sm" title="Ubah">
                                     <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
                                 </a>
                             </td>

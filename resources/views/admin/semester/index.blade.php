@@ -4,24 +4,24 @@
 @section('deskripsi', 'Kelola semester pada setiap tahun ajaran.')
 
 @section('aksi')
-    <a href="{{ route('admin.semester.create') }}" class="btn-primary btn-sm">
+    <a href="{{ route('admin.semester.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="plus" class="h-4 w-4"></i> Tambah Semester
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('admin.semester.index') }}" class="grid gap-3 sm:grid-cols-[1fr_auto] lg:max-w-xl">
-            <select name="tahun" class="form-select">
+            <select name="tahun" class="ds-select">
                 <option value="">Semua tahun ajaran</option>
                 @foreach ($tahunAjaran as $tahun)
                     <option value="{{ $tahun->id_tahun_ajaran }}" @selected((string) $idTahun === (string) $tahun->id_tahun_ajaran)>{{ $tahun->nama_tahun_ajaran }}</option>
                 @endforeach
             </select>
             <div class="flex gap-2">
-                <button type="submit" class="btn-secondary">Filter</button>
-                <a href="{{ route('admin.semester.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Filter</button>
+                <a href="{{ route('admin.semester.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
     </div>
@@ -38,15 +38,15 @@
 
 <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
     @forelse ($semester as $item)
-        <div class="card flex flex-col">
-            <div class="card-header">
+        <div class="ds-card flex flex-col">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Semester {{ ucfirst($item->nama_semester) }}</p>
                     <p class="mt-0.5 text-xs text-ink-muted">{{ $item->tahunAjaran?->nama_tahun_ajaran }}</p>
                 </div>
                 <x-badge :teks="$item->status_aktif ? 'Aktif' : 'Nonaktif'" :warna="$item->status_aktif ? 'bg-moss-soft text-moss ring-moss/20' : 'bg-paper-deep text-ink-soft ring-ink-muted/20'" />
             </div>
-            <div class="card-body flex-1 space-y-3">
+            <div class="flex-1 space-y-3">
                 <div class="flex items-center gap-2 text-sm text-ink-soft">
                     <i data-lucide="calendar" class="h-4 w-4 text-ink-muted"></i>
                     {{ $item->tanggal_mulai?->format('d/m/Y') }} – {{ $item->tanggal_selesai?->format('d/m/Y') }}
@@ -67,15 +67,15 @@
                 </div>
             </div>
             <div class="border-t border-line px-5 py-3 text-right">
-                <a href="{{ route('admin.semester.edit', $item) }}" class="btn-ghost btn-sm">
+                <a href="{{ route('admin.semester.edit', $item) }}" class="ds-btn ds-btn--ghost ds-btn--sm">
                     <i data-lucide="pencil" class="h-3.5 w-3.5"></i> Ubah
                 </a>
             </div>
         </div>
     @empty
-        <div class="card md:col-span-2 xl:col-span-3">
+        <div class="ds-card md:col-span-2 xl:col-span-3">
             <x-empty judul="Belum ada semester" pesan="Tambahkan semester pada tahun ajaran yang sudah dibuat." ikon="calendar-clock">
-                <a href="{{ route('admin.semester.create') }}" class="btn-primary btn-sm">Tambah semester</a>
+                <a href="{{ route('admin.semester.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">Tambah semester</a>
             </x-empty>
         </div>
     @endforelse

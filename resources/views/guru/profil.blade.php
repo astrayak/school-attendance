@@ -4,7 +4,7 @@
 @section('deskripsi', 'Data identitas, akun, dan foto profil Anda.')
 
 @section('aksi')
-    <a href="{{ route('guru.jadwal.index') }}" class="btn-secondary btn-sm">
+    <a href="{{ route('guru.jadwal.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="calendar-days" class="h-3.5 w-3.5"></i>
         Jadwal Saya
     </a>
@@ -13,12 +13,12 @@
 @section('konten')
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="space-y-6 xl:col-span-2">
-        <div class="card overflow-hidden">
+        <div class="ds-card overflow-hidden">
             <div class="border-l-2 border-l-accent bg-paper px-6 py-6">
                 <div class="flex flex-wrap items-center gap-5">
                     <x-avatar :pengguna="$guru->pengguna" :nama="$guru->nama_lengkap" ukuran="xl" />
                     <div class="min-w-0">
-                        <p class="kicker">Profil guru</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Profil guru</p>
                         <h2 class="mt-1 font-serif text-xl font-semibold tracking-tight text-ink">{{ $guru->nama_lengkap }}</h2>
                         <p class="mt-1 text-[12.5px] text-ink-muted">
                             {{ $guru->pengguna?->email ?? '—' }}
@@ -71,10 +71,10 @@
             </dl>
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
-                    <h3 class="section-title">Kelas wali</h3>
+                    <h3 class="ds-card__title">Kelas wali</h3>
                     <p class="mt-0.5 text-[12px] text-ink-muted">Kelas yang menjadi tanggung jawab wali Anda.</p>
                 </div>
             </div>
@@ -99,11 +99,11 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Foto profil</p>
             </div>
-            <div class="card-body space-y-4">
+            <div class="space-y-4">
                 <div class="flex items-center gap-4">
                     <x-avatar :pengguna="$guru->pengguna" :nama="$guru->nama_lengkap" ukuran="lg" />
                     <div class="min-w-0">
@@ -115,14 +115,14 @@
                 <form method="POST" action="{{ route('guru.profil.foto') }}" enctype="multipart/form-data" class="space-y-3 border-t border-line pt-4">
                     @csrf
                     <div>
-                        <label for="foto" class="form-label">Ganti foto</label>
+                        <label for="foto" class="ds-label">Ganti foto</label>
                         <input id="foto" name="foto" type="file" accept="image/jpeg,image/png,image/webp"
-                            class="form-input text-[12px] file:mr-3 file:border file:border-line file:bg-paper file:px-2.5 file:py-1 file:text-[11px] file:font-bold file:text-ink">
+                            class="ds-input text-[12px] file:mr-3 file:border file:border-line file:bg-paper file:px-2.5 file:py-1 file:text-[11px] file:font-bold file:text-ink">
                         @error('foto')
-                            <p class="form-error">{{ $message }}</p>
+                            <p class="ds-error">{{ $message }}</p>
                         @enderror
                     </div>
-                    <button type="submit" class="btn-primary btn-sm w-full">
+                    <button type="submit" class="ds-btn ds-btn--primary ds-btn--sm w-full">
                         <i data-lucide="upload" class="h-3.5 w-3.5"></i>
                         Simpan foto
                     </button>
@@ -130,8 +130,8 @@
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Ringkasan mengajar</p>
             </div>
             <dl class="divide-y divide-line text-sm">
@@ -149,12 +149,12 @@
                 </div>
             </dl>
             <div class="border-t border-line px-5 py-3">
-                <a href="{{ route('guru.jadwal.index') }}" class="btn-secondary btn-sm w-full">Buka jadwal mengajar</a>
+                <a href="{{ route('guru.jadwal.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm w-full">Buka jadwal mengajar</a>
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Akun</p>
             </div>
             <dl class="divide-y divide-line text-sm">

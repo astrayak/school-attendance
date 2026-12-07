@@ -4,16 +4,16 @@
 @section('deskripsi', 'Hubungkan guru dengan mata pelajaran, kelas, dan semester.')
 
 @section('aksi')
-    <a href="{{ route('admin.penugasan.create', array_filter(['semester' => $idSemester, 'guru' => $idGuru, 'kelas' => $idKelas])) }}" class="btn-primary btn-sm">
+    <a href="{{ route('admin.penugasan.create', array_filter(['semester' => $idSemester, 'guru' => $idGuru, 'kelas' => $idKelas])) }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="plus" class="h-4 w-4"></i> Tambah Penugasan
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('admin.penugasan.index') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <select name="semester" class="form-select">
+            <select name="semester" class="ds-select">
                 <option value="">Semua semester</option>
                 @foreach ($semester as $item)
                     <option value="{{ $item->id_semester }}" @selected((string) $idSemester === (string) $item->id_semester)>
@@ -21,33 +21,33 @@
                     </option>
                 @endforeach
             </select>
-            <select name="guru" class="form-select">
+            <select name="guru" class="ds-select">
                 <option value="">Semua guru</option>
                 @foreach ($guru as $item)
                     <option value="{{ $item->id_guru }}" @selected((string) $idGuru === (string) $item->id_guru)>{{ $item->nama_lengkap }}</option>
                 @endforeach
             </select>
-            <select name="kelas" class="form-select">
+            <select name="kelas" class="ds-select">
                 <option value="">Semua kelas</option>
                 @foreach ($kelas as $item)
                     <option value="{{ $item->id_kelas }}" @selected((string) $idKelas === (string) $item->id_kelas)>{{ $item->nama_kelas }}</option>
                 @endforeach
             </select>
             <div class="flex gap-2">
-                <select name="status" class="form-select">
+                <select name="status" class="ds-select">
                     <option value="">Semua status</option>
                     <option value="aktif" @selected($status === 'aktif')>Aktif</option>
                     <option value="nonaktif" @selected($status === 'nonaktif')>Nonaktif</option>
                 </select>
-                <button type="submit" class="btn-secondary shrink-0">Filter</button>
-                <a href="{{ route('admin.penugasan.index') }}" class="btn-ghost shrink-0">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle shrink-0">Filter</button>
+                <a href="{{ route('admin.penugasan.index') }}" class="ds-btn ds-btn--ghost shrink-0">Reset</a>
             </div>
         </form>
     </div>
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Daftar penugasan</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $penugasan->total() }} penugasan ditemukan</p>
@@ -58,8 +58,8 @@
         <x-empty judul="Belum ada penugasan" pesan="Buat penugasan agar guru dapat menyusun jadwal dan mengisi absensi." ikon="clipboard-list" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Guru</th>
                         <th class="px-4 py-3">Mata pelajaran</th>
@@ -77,16 +77,16 @@
                                 <a href="{{ route('admin.guru.show', $item->guru) }}" class="text-sm font-semibold text-ink hover:text-moss">{{ $item->guru?->nama_lengkap ?? '—' }}</a>
                                 <p class="text-xs text-ink-muted">{{ $item->guru?->nip ? 'NIP '.$item->guru->nip : '' }}</p>
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 <p class="font-medium text-ink">{{ $item->mataPelajaran?->nama_mata_pelajaran ?? '—' }}</p>
                                 <p class="text-xs text-ink-muted">{{ $item->mataPelajaran?->kode_mata_pelajaran }}</p>
                             </td>
-                            <td class="table-cell">{{ $item->kelas?->nama_kelas ?? '—' }}</td>
-                            <td class="table-cell">
+                            <td>{{ $item->kelas?->nama_kelas ?? '—' }}</td>
+                            <td>
                                 {{ ucfirst($item->semester?->nama_semester ?? '—') }}
                                 <span class="block text-xs text-ink-muted">{{ $item->semester?->tahunAjaran?->nama_tahun_ajaran }}</span>
                             </td>
-                            <td class="table-cell">
+                            <td>
                                 {{ $item->tanggal_mulai?->format('d/m/Y') }} – {{ $item->tanggal_selesai?->format('d/m/Y') ?? 'sekarang' }}
                             </td>
                             <td class="px-4 py-3">
@@ -95,7 +95,7 @@
                             <td class="px-4 py-3 text-right">
                                 <form method="POST" action="{{ route('admin.penugasan.status', $item) }}">
                                     @csrf
-                                    <button type="submit" class="btn-ghost btn-sm {{ $item->status_aktif ? 'text-clay hover:bg-clay-soft' : 'text-moss hover:bg-moss-soft' }}">
+                                    <button type="submit" class="ds-btn ds-btn--ghost ds-btn--sm {{ $item->status_aktif ? 'text-clay hover:bg-clay-soft' : 'text-moss hover:bg-moss-soft' }}">
                                         {{ $item->status_aktif ? 'Nonaktifkan' : 'Aktifkan' }}
                                     </button>
                                 </form>

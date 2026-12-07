@@ -4,36 +4,36 @@
 @section('deskripsi', 'Ringkasan nilai akhir, ketercapaian, dan kelengkapan penilaian satu kelas.')
 
 @section('aksi')
-    <a href="{{ route('guru.nilai.rekap.cetak', ['semester' => $semester->id_semester, 'mapel' => $idMapel, 'kelas' => $idKelas]) }}" target="_blank" class="btn-secondary btn-sm">
+    <a href="{{ route('guru.nilai.rekap.cetak', ['semester' => $semester->id_semester, 'mapel' => $idMapel, 'kelas' => $idKelas]) }}" target="_blank" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="printer" class="h-4 w-4"></i> Cetak
     </a>
-    <a href="{{ route('guru.nilai.rekap.ekspor', ['semester' => $semester->id_semester, 'mapel' => $idMapel, 'kelas' => $idKelas]) }}" class="btn-primary btn-sm">
+    <a href="{{ route('guru.nilai.rekap.ekspor', ['semester' => $semester->id_semester, 'mapel' => $idMapel, 'kelas' => $idKelas]) }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="download" class="h-4 w-4"></i> Ekspor CSV
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('guru.nilai.rekap') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
-            <select name="semester" class="form-select">
+            <select name="semester" class="ds-select">
                 @foreach ($semesterList as $item)
                     <option value="{{ $item->id_semester }}" @selected((string) $semester->id_semester === (string) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} {{ $item->tahunAjaran?->nama_tahun_ajaran }}
                     </option>
                 @endforeach
             </select>
-            <select name="mapel" class="form-select">
+            <select name="mapel" class="ds-select">
                 @foreach ($mapel as $item)
                     <option value="{{ $item->id_mata_pelajaran }}" @selected((string) $idMapel === (string) $item->id_mata_pelajaran)>{{ $item->nama_mata_pelajaran }}</option>
                 @endforeach
             </select>
-            <select name="kelas" class="form-select">
+            <select name="kelas" class="ds-select">
                 @foreach ($kelas as $item)
                     <option value="{{ $item->id_kelas }}" @selected((string) $idKelas === (string) $item->id_kelas)>{{ $item->nama_kelas }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="btn-secondary">Tampilkan</button>
+            <button type="submit" class="ds-btn ds-btn--subtle">Tampilkan</button>
         </form>
     </div>
 </div>
@@ -66,17 +66,17 @@
     </div>
 @endif
 
-<div class="card mt-6 overflow-hidden">
-    <div class="card-header">
+<div class="ds-card mt-6 overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Nilai akhir per siswa</p>
             <p class="text-xs text-ink-muted">{{ $ringkasan['siswa']->count() }} siswa</p>
         </div>
-        <input type="search" id="cari-rekap" class="form-input !w-48 !py-1.5 !text-xs" placeholder="Cari nama atau NIS…">
+        <input type="search" id="cari-rekap" class="ds-input !w-48 !py-1.5 !text-xs" placeholder="Cari nama atau NIS…">
     </div>
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-line">
-            <thead class="table-head">
+        <table class="ds-table min-w-full divide-y divide-line">
+            <thead>
                 <tr>
                     <th class="px-3 py-3">No</th>
                     <th class="px-3 py-3">NIS</th>
@@ -116,7 +116,7 @@
                             @endif
                         </td>
                         <td class="px-3 py-2.5 text-right">
-                            <a href="{{ route('guru.nilai.siswa', ['siswa' => $muridId, 'semester' => $semester->id_semester]) }}" class="btn-ghost btn-sm" title="Detail akademik siswa">
+                            <a href="{{ route('guru.nilai.siswa', ['siswa' => $muridId, 'semester' => $semester->id_semester]) }}" class="ds-btn ds-btn--ghost ds-btn--sm" title="Detail akademik siswa">
                                 <i data-lucide="user-round-search" class="h-3.5 w-3.5"></i>
                             </a>
                         </td>

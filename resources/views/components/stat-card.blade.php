@@ -15,9 +15,9 @@
         'slate' => 'text-ink-soft',
     ];
 @endphp
-<div {{ $attributes->merge(['class' => 'card h-full p-4']) }}>
+<div {{ $attributes->merge(['class' => 'ds-card h-full p-4']) }}>
     <div class="flex items-start justify-between gap-3">
-        <p class="kicker">{{ $label }}</p>
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">{{ $label }}</p>
         <i data-lucide="{{ $ikon }}" class="h-4 w-4 shrink-0 {{ $palet[$warna] ?? $palet['ink'] }}"></i>
     </div>
     <p class="mt-3 font-serif text-[34px] font-semibold leading-none tabular-nums tracking-tight text-ink">{{ $nilai }}</p>

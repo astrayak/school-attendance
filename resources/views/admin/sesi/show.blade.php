@@ -7,19 +7,19 @@
 
 @section('aksi')
     @if ($bolehMengisi ?? false)
-        <a href="{{ route('guru.absensi.show', $sesi) }}" class="btn-secondary btn-sm">Isi Absensi</a>
+        <a href="{{ route('guru.absensi.show', $sesi) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Isi Absensi</a>
     @endif
-    <a href="{{ route('admin.sesi.index', ['tanggal' => $sesi->tanggal_pelajaran?->toDateString()]) }}" class="btn-ghost btn-sm">Kembali</a>
+    <a href="{{ route('admin.sesi.index', ['tanggal' => $sesi->tanggal_pelajaran?->toDateString()]) }}" class="ds-btn ds-btn--ghost ds-btn--sm">Kembali</a>
 @endsection
 
 @section('konten')
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="space-y-6 xl:col-span-2">
-        <div class="card overflow-hidden">
+        <div class="ds-card overflow-hidden">
             <div class="border-l-2 border-l-accent bg-paper px-6 py-6">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <p class="kicker">Sesi pembelajaran</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Sesi pembelajaran</p>
                         <h2 class="mt-1.5 font-serif text-xl font-semibold tracking-tight text-ink">{{ $sesi->jadwal?->mataPelajaran?->nama_mata_pelajaran ?? 'Sesi tanpa jadwal' }}</h2>
                         <p class="mt-1 text-[12.5px] text-ink-muted">
                             {{ $sesi->jadwal?->kelas?->nama_kelas }} · {{ $sesi->tanggal_pelajaran?->locale('id')->translatedFormat('l, d F Y') }}
@@ -30,11 +30,11 @@
                 </div>
                 <div class="mt-5 grid gap-3 text-sm sm:grid-cols-2">
                     <div class="border border-line bg-surface px-3 py-2">
-                        <p class="kicker">Guru penanggung jawab</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Guru penanggung jawab</p>
                         <p class="mt-1 text-[12.5px] font-bold text-ink">{{ $sesi->guruPenanggungJawab?->nama_lengkap ?? '—' }}</p>
                     </div>
                     <div class="border border-line bg-surface px-3 py-2">
-                        <p class="kicker">Guru pelaksana</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Guru pelaksana</p>
                         <p class="mt-1 text-[12.5px] font-bold text-ink">{{ $sesi->guruPelaksana?->nama_lengkap ?? 'Belum ada' }}</p>
                     </div>
                 </div>
@@ -81,8 +81,8 @@
             <x-stat-card label="Alpha" :nilai="$hitung->get('alpha', collect())->count()" ikon="x-circle" warna="rose" />
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Kehadiran siswa</p>
                     <p class="mt-0.5 text-xs text-ink-muted">{{ $catatan->count() }} dari {{ $siswa->count() }} siswa memiliki catatan.</p>
@@ -92,8 +92,8 @@
                 <x-empty judul="Tidak ada siswa" pesan="Tidak ada siswa aktif pada kelas ini di tanggal sesi." ikon="users" />
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-line">
-                        <thead class="table-head">
+                    <table class="ds-table min-w-full divide-y divide-line">
+                        <thead>
                             <tr>
                                 <th class="px-5 py-3">Siswa</th>
                                 <th class="px-4 py-3">Status</th>
@@ -118,9 +118,9 @@
                                             <x-badge teks="Belum diisi" warna="bg-paper-deep text-ink-soft ring-ink-muted/20" />
                                         @endif
                                     </td>
-                                    <td class="table-cell">{{ $baris ? \App\Support\Status::label('METODE', $baris->metode_absensi) : '—' }}</td>
-                                    <td class="table-cell">{{ $baris?->waktu_kehadiran?->format('H:i:s') ?? '—' }}</td>
-                                    <td class="table-cell">{{ $baris?->pencatat?->nama_pengguna ?? '—' }}</td>
+                                    <td>{{ $baris ? \App\Support\Status::label('METODE', $baris->metode_absensi) : '—' }}</td>
+                                    <td>{{ $baris?->waktu_kehadiran?->format('H:i:s') ?? '—' }}</td>
+                                    <td>{{ $baris?->pencatat?->nama_pengguna ?? '—' }}</td>
                                     <td class="px-5 py-3">
                                         <p class="text-xs text-ink-soft">{{ $baris?->keterangan ?: '—' }}</p>
                                         @if ($baris && ($audit->get($baris->id_catatan_absensi)?->isNotEmpty()))
@@ -151,20 +151,20 @@
         </div>
 
         @if ($bolehKoreksi && $sesi->status_sesi !== 'dibatalkan' && $siswa->isNotEmpty())
-            <div class="card" x-data="{ buka: false }">
-                <div class="card-header">
+            <div class="ds-card" x-data="{ buka: false }">
+                <div class="ds-card__head">
                     <div>
                         <p class="text-sm font-semibold text-ink">Koreksi absensi</p>
                         <p class="mt-0.5 text-xs text-ink-muted">Setiap perubahan dicatat pada audit absensi.</p>
                     </div>
-                    <button type="button" class="btn-secondary btn-sm" @click="buka = !buka" x-text="buka ? 'Tutup' : 'Buka Form Koreksi'">Buka Form Koreksi</button>
+                    <button type="button" class="ds-btn ds-btn--subtle ds-btn--sm" @click="buka = !buka" x-text="buka ? 'Tutup' : 'Buka Form Koreksi'">Buka Form Koreksi</button>
                 </div>
-                <div x-cloak x-show="buka" x-transition class="card-body">
+                <div x-cloak x-show="buka" x-transition>
                     <form method="POST" action="{{ route('admin.sesi.koreksi', $sesi) }}" class="space-y-4">
                         @csrf
                         <div class="overflow-x-auto rounded-sm border border-line">
-                            <table class="min-w-full divide-y divide-line">
-                                <thead class="table-head">
+                            <table class="ds-table min-w-full divide-y divide-line">
+                                <thead>
                                     <tr>
                                         <th class="px-4 py-3">Siswa</th>
                                         <th class="px-4 py-3">Status</th>
@@ -177,14 +177,14 @@
                                         <tr>
                                             <td class="px-4 py-2 text-sm text-ink-soft">{{ $murid->nama_lengkap }}<span class="block text-xs text-ink-muted">{{ $murid->nis }}</span></td>
                                             <td class="px-4 py-2">
-                                                <select name="absensi[{{ $murid->id_siswa }}][status]" class="form-select" required>
+                                                <select name="absensi[{{ $murid->id_siswa }}][status]" class="ds-select" required>
                                                     @foreach (\App\Support\Status::KEHADIRAN as $nilai => $label)
                                                         <option value="{{ $nilai }}" @selected(old('absensi.'.$murid->id_siswa.'.status', $baris?->status_kehadiran ?? 'hadir') === $nilai)>{{ $label }}</option>
                                                     @endforeach
                                                 </select>
                                             </td>
                                             <td class="px-4 py-2">
-                                                <input type="text" name="absensi[{{ $murid->id_siswa }}][keterangan]" value="{{ old('absensi.'.$murid->id_siswa.'.keterangan', $baris?->keterangan) }}" class="form-input" maxlength="255" placeholder="Opsional">
+                                                <input type="text" name="absensi[{{ $murid->id_siswa }}][keterangan]" value="{{ old('absensi.'.$murid->id_siswa.'.keterangan', $baris?->keterangan) }}" class="ds-input" maxlength="255" placeholder="Opsional">
                                             </td>
                                         </tr>
                                     @endforeach
@@ -192,12 +192,12 @@
                             </table>
                         </div>
                         <div>
-                            <label for="alasan" class="form-label">Alasan koreksi <span class="text-clay">*</span></label>
-                            <input type="text" id="alasan" name="alasan" class="form-input" value="{{ old('alasan') }}" required minlength="5" maxlength="255" placeholder="Contoh: memperbaiki status siswa yang terlambat hadir">
-                            @error('alasan') <p class="form-error">{{ $message }}</p> @enderror
+                            <label for="alasan" class="ds-label">Alasan koreksi <span class="text-clay">*</span></label>
+                            <input type="text" id="alasan" name="alasan" class="ds-input" value="{{ old('alasan') }}" required minlength="5" maxlength="255" placeholder="Contoh: memperbaiki status siswa yang terlambat hadir">
+                            @error('alasan') <p class="ds-error">{{ $message }}</p> @enderror
                         </div>
                         <div class="flex justify-end">
-                            <button type="submit" class="btn-primary" onclick="return confirm('Simpan koreksi absensi? Perubahan akan tercatat di audit.')">
+                            <button type="submit" class="ds-btn ds-btn--primary" onclick="return confirm('Simpan koreksi absensi? Perubahan akan tercatat di audit.')">
                                 <i data-lucide="save" class="h-4 w-4"></i> Simpan Koreksi
                             </button>
                         </div>
@@ -209,18 +209,18 @@
 
     <div class="space-y-6">
         @if ($bolehBatal)
-            <div class="card border-clay-soft">
-                <div class="card-header">
+            <div class="ds-card border-clay-soft">
+                <div class="ds-card__head">
                     <div>
                         <p class="text-sm font-semibold text-clay">Batalkan sesi</p>
                         <p class="mt-0.5 text-xs text-clay">Sesi batal tidak dihitung dalam rekap.</p>
                     </div>
                 </div>
-                <div class="card-body">
+                <div>
                     <form method="POST" action="{{ route('admin.sesi.batalkan', $sesi) }}" class="space-y-3">
                         @csrf
-                        <input type="text" name="alasan" class="form-input" required minlength="5" maxlength="255" placeholder="Alasan pembatalan">
-                        <button type="submit" class="btn-danger w-full" onclick="return confirm('Batalkan sesi ini? Tindakan tidak dapat dibatalkan.')">
+                        <input type="text" name="alasan" class="ds-input" required minlength="5" maxlength="255" placeholder="Alasan pembatalan">
+                        <button type="submit" class="ds-btn ds-btn--danger w-full" onclick="return confirm('Batalkan sesi ini? Tindakan tidak dapat dibatalkan.')">
                             <i data-lucide="ban" class="h-4 w-4"></i> Batalkan Sesi
                         </button>
                     </form>
@@ -228,8 +228,8 @@
             </div>
         @endif
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Permintaan konfirmasi</p>
                     <p class="mt-0.5 text-xs text-ink-muted">{{ $sesi->permintaanKonfirmasi->count() }} permintaan</p>
@@ -262,8 +262,8 @@
             @endif
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Aktivitas sesi</p>
             </div>
             @if ($riwayatSesi->isEmpty())

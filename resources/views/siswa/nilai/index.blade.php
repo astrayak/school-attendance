@@ -5,12 +5,12 @@
 
 @section('konten')
 @if (! $kelas || ! $semester)
-    <div class="card">
+    <div class="ds-card">
         <x-empty judul="Belum ada data akademik" pesan="Kelas atau semester aktif belum ditetapkan. Hubungi wali kelas atau administrator." ikon="graduation-cap" />
     </div>
 @else
-    <div class="card mb-6">
-        <div class="card-body flex flex-wrap items-center gap-4">
+    <div class="ds-card mb-6">
+        <div class="flex flex-wrap items-center gap-4">
             <x-avatar :nama="$siswa->nama_lengkap" ukuran="lg" />
             <div>
                 <p class="font-serif text-lg font-semibold text-ink">{{ $siswa->nama_lengkap }}</p>
@@ -25,8 +25,8 @@
 
     @forelse ($daftar as $item)
         @php($baris = $item['ringkasan'])
-        <div class="card mb-4">
-            <div class="card-header">
+        <div class="ds-card mb-4">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">{{ $item['mata_pelajaran']->nama_mata_pelajaran }}</p>
                     <p class="mt-0.5 text-xs text-ink-muted">{{ $item['penilaian']->count() }} penilaian dipublikasikan · KKM {{ $item['kkm'] }}</p>
@@ -40,8 +40,8 @@
                 </div>
             </div>
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-line">
-                    <thead class="table-head">
+                <table class="ds-table min-w-full divide-y divide-line">
+                    <thead>
                         <tr>
                             <th class="px-4 py-2.5">Penilaian</th>
                             <th class="px-3 py-2.5 text-center">Tanggal</th>
@@ -68,7 +68,7 @@
             </div>
         </div>
     @empty
-        <div class="card">
+        <div class="ds-card">
             <x-empty judul="Belum ada nilai dipublikasikan" pesan="Guru belum mempublikasikan nilai untuk kelas Anda pada semester ini." ikon="inbox" />
         </div>
     @endforelse

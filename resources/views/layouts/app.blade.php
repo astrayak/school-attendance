@@ -98,7 +98,7 @@
     }
 @endphp
 <!DOCTYPE html>
-<html lang="id" class="h-full">
+<html lang="id" class="h-full" data-ds-app="absensi" data-ds-palette="4">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -111,72 +111,70 @@
     Lewati ke konten
 </a>
 
-<div x-data="{ sidebarTerbuka: false }" class="min-h-screen lg:flex">
-    <div x-cloak x-show="sidebarTerbuka" x-transition.opacity class="fixed inset-0 z-30 bg-ink/60 lg:hidden" @click="sidebarTerbuka = false"></div>
+<div x-data="{ sidebarTerbuka: false }" class="app-shell">
+    <div x-cloak x-show="sidebarTerbuka" x-transition.opacity class="ds-scrim" @click="sidebarTerbuka = false"></div>
 
     <aside
-        class="fixed inset-y-0 left-0 z-40 flex w-[272px] flex-col border-r border-line bg-surface transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
-        :class="sidebarTerbuka ? 'translate-x-0' : '-translate-x-full'"
+        class="ds-sidebar"
+        :class="sidebarTerbuka ? 'is-open' : ''"
         aria-label="Navigasi utama"
     >
-        <div class="flex h-[72px] items-center gap-3 border-b border-line px-5">
-            <a href="{{ route('dashboard') }}" class="flex min-w-0 items-center gap-3">
-                <span class="grid h-9 w-9 shrink-0 place-items-center border border-ink font-serif text-lg font-semibold leading-none text-ink">AS</span>
-                <span class="min-w-0">
-                    <span class="block truncate font-serif text-[17px] font-semibold leading-tight text-ink">Absensi Sekolah</span>
-                    <span class="mt-0.5 block font-mono text-[9px] uppercase tracking-[0.18em] text-ink-muted">Buku Induk Digital</span>
+        <div class="ds-sidebar__head">
+            <a href="{{ route('dashboard') }}" class="ds-brand">
+                <span class="ds-brand__mark">AS</span>
+                <span class="ds-brand__text">
+                    <span class="ds-brand__title">Absensi Sekolah</span>
+                    <span class="ds-brand__sub">Buku Induk Digital</span>
                 </span>
             </a>
-            <button type="button" class="ml-auto border border-line p-1.5 text-ink-muted transition hover:border-ink hover:text-ink lg:hidden" @click="sidebarTerbuka = false" aria-label="Tutup menu">
+            <button type="button" class="ds-menu-toggle ml-auto" @click="sidebarTerbuka = false" aria-label="Tutup menu">
                 <i data-lucide="x" class="h-4 w-4"></i>
             </button>
         </div>
 
-        <nav class="scrollbar-thin flex-1 overflow-y-auto px-3 pb-4">
+        <nav class="ds-nav">
             @foreach ($menu as $grup)
                 @if (count($grup['item']))
-                    <p class="px-2 pb-1 pt-5 font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-ink-muted">{{ $grup['judul'] }}</p>
-                    <div class="space-y-0.5">
-                        @foreach ($grup['item'] as $item)
-                            @php($aktif = request()->routeIs(...$item['aktif']))
-                            <a
-                                href="{{ route($item['rute']) }}"
-                                @if ($aktif) aria-current="page" @endif
-                                class="group flex items-center gap-3 border-l-2 px-2.5 py-2 text-[12.5px] font-bold transition-colors duration-150 {{ $aktif ? 'border-accent bg-paper-deep text-ink' : 'border-transparent text-ink-soft hover:border-line-strong hover:bg-paper' }}"
-                            >
-                                <i data-lucide="{{ $item['ikon'] }}" class="h-4 w-4 shrink-0 {{ $aktif ? 'text-accent' : 'text-ink-muted group-hover:text-ink-soft' }}"></i>
-                                <span class="truncate">{{ $item['label'] }}</span>
-                            </a>
-                        @endforeach
-                    </div>
+                    <p class="ds-nav__label">{{ $grup['judul'] }}</p>
+                    @foreach ($grup['item'] as $item)
+                        @php($aktif = request()->routeIs(...$item['aktif']))
+                        <a
+                            href="{{ route($item['rute']) }}"
+                            @if ($aktif) aria-current="page" @endif
+                            class="ds-nav-item"
+                        >
+                            <i data-lucide="{{ $item['ikon'] }}" class="h-4 w-4 shrink-0"></i>
+                            <span class="ds-nav-item__text">{{ $item['label'] }}</span>
+                        </a>
+                    @endforeach
                 @endif
             @endforeach
         </nav>
 
-        <div class="border-t border-line px-4 py-3">
+        <div class="ds-sidebar__footer">
             @php($periodeBerjalan = app(\App\Services\LayananPeriode::class))
-            <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">Periode berjalan</p>
-            <p class="mt-1 text-[12px] font-bold text-ink">{{ $periodeBerjalan->label($periodeBerjalan->aktif()) }}</p>
-        </div>
+            <div class="px-2 pb-1">
+                <p class="font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">Periode berjalan</p>
+                <p class="mt-1 text-[12px] font-bold text-ink">{{ $periodeBerjalan->label($periodeBerjalan->aktif()) }}</p>
+            </div>
 
-        <div class="border-t border-line p-4">
-            <div class="flex items-center gap-3">
+            <div class="ds-sidebar__profile">
                 <x-avatar :pengguna="$pengguna" :nama="$pengguna?->nama_pengguna" ukuran="sm" />
-                <div class="min-w-0 flex-1">
-                    <p class="truncate text-[12px] font-bold text-ink">{{ $pengguna?->nama_pengguna }}</p>
-                    <p class="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-ink-muted">{{ $peran }}</p>
+                <div class="ds-sidebar__profile-meta">
+                    <span class="ds-sidebar__profile-name">{{ $pengguna?->nama_pengguna }}</span>
+                    <span class="ds-sidebar__profile-role">{{ $peran }}</span>
                 </div>
-                <a href="{{ route('notifikasi.index') }}" class="relative border border-line p-2 text-ink-muted transition hover:border-ink hover:text-ink" title="Notifikasi" aria-label="Notifikasi ({{ $jumlahNotifikasi }} belum dibaca)">
+                <a href="{{ route('notifikasi.index') }}" class="ml-auto inline-flex items-center gap-1.5 text-ink-muted transition hover:text-ink" title="Notifikasi" aria-label="Notifikasi ({{ $jumlahNotifikasi }} belum dibaca)">
                     <i data-lucide="bell" class="h-4 w-4"></i>
                     @if ($jumlahNotifikasi > 0)
-                        <span class="absolute -right-1 -top-1 grid h-4 min-w-4 place-items-center border border-surface bg-accent px-1 font-mono text-[9px] font-bold leading-none text-paper">{{ $jumlahNotifikasi > 9 ? '9+' : $jumlahNotifikasi }}</span>
+                        <span class="ds-badge ds-badge--danger">{{ $jumlahNotifikasi > 9 ? '9+' : $jumlahNotifikasi }}</span>
                     @endif
                 </a>
             </div>
 
-            <form method="POST" action="{{ route('logout') }}" class="mt-3">
+            <form method="POST" action="{{ route('logout') }}">
                 @csrf
-                <button type="submit" class="btn-ghost btn-sm w-full justify-start">
+                <button type="submit" class="ds-sidebar__foot-link w-full">
                     <i data-lucide="log-out" class="h-4 w-4"></i>
                     <span>Keluar dari akun</span>
                 </button>
@@ -187,7 +185,7 @@
     <div class="flex min-w-0 flex-1 flex-col">
         <header class="sticky top-0 z-20 border-b border-line bg-paper/95">
             <div class="mx-auto flex max-w-[1480px] flex-wrap items-center gap-4 px-4 py-4 sm:px-6 lg:px-10">
-                <button type="button" class="border border-line p-2 text-ink-soft transition hover:border-ink hover:text-ink lg:hidden" @click="sidebarTerbuka = true" aria-label="Buka menu">
+                <button type="button" class="ds-menu-toggle" @click="sidebarTerbuka = true" aria-label="Buka menu">
                     <i data-lucide="menu" class="h-4 w-4"></i>
                 </button>
 
@@ -196,7 +194,7 @@
                         <span class="h-px w-5 bg-accent"></span>
                         <p class="font-mono text-[9px] uppercase tracking-[0.2em] text-ink-muted">{{ $peran }} &middot; {{ now()->locale('id')->translatedFormat('d F Y') }}</p>
                     </div>
-                    <h1 class="page-title mt-1.5">@yield('judul', 'Dashboard')</h1>
+                    <h1 class="ds-page-title mt-1.5">@yield('judul', 'Dashboard')</h1>
                     @hasSection('deskripsi')
                         <p class="mt-1 max-w-3xl text-[12.5px] leading-relaxed text-ink-muted">@yield('deskripsi')</p>
                     @endif

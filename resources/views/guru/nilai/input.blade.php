@@ -4,17 +4,17 @@
 @section('deskripsi', $penilaian->mataPelajaran?->nama_mata_pelajaran.' · '.$penilaian->kelas?->nama_kelas.' · '.ucfirst($penilaian->semester?->nama_semester).' '.$penilaian->semester?->tahunAjaran?->nama_tahun_ajaran)
 
 @section('aksi')
-    <a href="{{ route('guru.nilai.index') }}" class="btn-secondary btn-sm">
+    <a href="{{ route('guru.nilai.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="arrow-left" class="h-4 w-4"></i> Daftar Nilai
     </a>
-    <a href="{{ route('guru.nilai.edit', $penilaian) }}" class="btn-secondary btn-sm">
+    <a href="{{ route('guru.nilai.edit', $penilaian) }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="settings-2" class="h-4 w-4"></i> Ubah
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body grid gap-4 lg:grid-cols-[1fr_auto]">
+<div class="ds-card mb-6">
+    <div class="grid gap-4 lg:grid-cols-[1fr_auto]">
         <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <div>
                 <p class="font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-muted">Jenis</p>
@@ -49,7 +49,7 @@
 
             <form method="POST" action="{{ route('guru.nilai.publikasi', $penilaian) }}">
                 @csrf
-                <button type="submit" class="btn-ghost btn-sm">
+                <button type="submit" class="ds-btn ds-btn--ghost ds-btn--sm">
                     <i data-lucide="{{ $penilaian->dipublikasikan ? 'eye-off' : 'send' }}" class="h-3.5 w-3.5"></i>
                     {{ $penilaian->dipublikasikan ? 'Tarik publikasi' : 'Publikasikan' }}
                 </button>
@@ -57,12 +57,12 @@
 
             <form method="POST" action="{{ route('guru.nilai.status', $penilaian) }}" class="flex items-center gap-2">
                 @csrf
-                <select name="status" class="form-select !py-1.5 !text-xs">
+                <select name="status" class="ds-select !py-1.5 !text-xs">
                     @foreach (\App\Models\Penilaian::STATUS as $kunci => $label)
                         <option value="{{ $kunci }}" @selected($penilaian->status === $kunci)>{{ $label }}</option>
                     @endforeach
                 </select>
-                <button type="submit" class="btn-ghost btn-sm">Simpan status</button>
+                <button type="submit" class="ds-btn ds-btn--ghost ds-btn--sm">Simpan status</button>
             </form>
         </div>
     </div>
@@ -91,20 +91,20 @@
 </div>
 
 <div class="mt-6 grid gap-6 xl:grid-cols-[1fr_320px]">
-    <div class="card overflow-hidden">
-        <div class="card-header">
+    <div class="ds-card overflow-hidden">
+        <div class="ds-card__head">
             <div>
                 <p class="text-sm font-semibold text-ink">Input nilai</p>
                 <p class="mt-0.5 text-xs text-ink-muted">Tekan Enter atau panah bawah untuk pindah siswa. Skala 0–{{ rtrim(rtrim(number_format((float) $penilaian->skor_maksimal, 2, ',', '.'), '0'), ',') }}.</p>
             </div>
-            <input type="search" id="cari-siswa" class="form-input !w-44 !py-1.5 !text-xs" placeholder="Cari siswa…">
+            <input type="search" id="cari-siswa" class="ds-input !w-44 !py-1.5 !text-xs" placeholder="Cari siswa…">
         </div>
 
         <form method="POST" action="{{ route('guru.nilai.simpan', $penilaian) }}" id="form-nilai">
             @csrf
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-line" id="tabel-nilai">
-                    <thead class="table-head">
+                <table class="ds-table min-w-full divide-y divide-line" id="tabel-nilai">
+                    <thead>
                         <tr>
                             <th class="w-10 px-3 py-3">No</th>
                             <th class="px-4 py-3">Nama siswa</th>
@@ -137,21 +137,21 @@
                                         max="{{ $penilaian->skor_maksimal }}"
                                         name="nilai[{{ $murid->id_siswa }}][nilai]"
                                         value="{{ old('nilai.'.$murid->id_siswa.'.nilai', $cell?->nilai) }}"
-                                        class="form-input nilai-input !py-1.5 !text-center tabular-nums"
+                                        class="ds-input nilai-input !py-1.5 !text-center tabular-nums"
                                         inputmode="decimal"
                                         data-status-target="status-{{ $murid->id_siswa }}"
                                         @disabled(! $bisaUbah)
                                     >
                                 </td>
                                 <td class="px-3 py-2">
-                                    <select name="nilai[{{ $murid->id_siswa }}][status]" id="status-{{ $murid->id_siswa }}" class="form-select status-nilai !py-1.5 !text-xs" @disabled(! $bisaUbah)>
+                                    <select name="nilai[{{ $murid->id_siswa }}][status]" id="status-{{ $murid->id_siswa }}" class="ds-select status-nilai !py-1.5 !text-xs" @disabled(! $bisaUbah)>
                                         <option value="belum" @selected($status === 'belum')>Belum dinilai</option>
                                         <option value="dinilai" @selected($status === 'dinilai')>Dinilai</option>
                                         <option value="tidak_mengikuti" @selected($status === 'tidak_mengikuti')>Tidak mengikuti</option>
                                     </select>
                                 </td>
                                 <td class="px-3 py-2">
-                                    <input type="text" name="nilai[{{ $murid->id_siswa }}][catatan]" value="{{ old('nilai.'.$murid->id_siswa.'.catatan', $cell?->catatan) }}" maxlength="255" class="form-input !py-1.5 !text-xs" placeholder="Opsional" @disabled(! $bisaUbah)>
+                                    <input type="text" name="nilai[{{ $murid->id_siswa }}][catatan]" value="{{ old('nilai.'.$murid->id_siswa.'.catatan', $cell?->catatan) }}" maxlength="255" class="ds-input !py-1.5 !text-xs" placeholder="Opsional" @disabled(! $bisaUbah)>
                                 </td>
                                 <td class="px-3 py-2 text-center">
                                     @if ($cell && $cell->remedial->isNotEmpty())
@@ -171,10 +171,10 @@
             @if ($bisaUbah)
                 <div class="sticky bottom-0 flex flex-wrap items-center gap-3 border-t border-line bg-surface/95 px-5 py-3 backdrop-blur">
                     <div class="flex flex-1 items-center gap-2">
-                        <input type="text" name="alasan" value="{{ old('alasan') }}" maxlength="255" class="form-input !py-1.5 !text-xs sm:!w-72" placeholder="Alasan perubahan (opsional, tercatat di riwayat)">
+                        <input type="text" name="alasan" value="{{ old('alasan') }}" maxlength="255" class="ds-input !py-1.5 !text-xs sm:!w-72" placeholder="Alasan perubahan (opsional, tercatat di riwayat)">
                         <span class="hidden font-mono text-[10.5px] text-ink-muted sm:inline" id="ringkasan-terisi"></span>
                     </div>
-                    <button type="submit" class="btn-primary">
+                    <button type="submit" class="ds-btn ds-btn--primary">
                         <i data-lucide="save" class="h-4 w-4"></i> Simpan Semua Nilai
                     </button>
                 </div>
@@ -183,11 +183,11 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Riwayat perubahan</p>
             </div>
-            <div class="card-body">
+            <div>
                 @if ($riwayat->isEmpty())
                     <p class="text-xs text-ink-muted">Belum ada perubahan nilai yang tercatat.</p>
                 @else
@@ -213,16 +213,16 @@
 </div>
 
 @if ($catatan->isNotEmpty())
-    <div class="card mt-6 overflow-hidden">
-        <div class="card-header">
+    <div class="ds-card mt-6 overflow-hidden">
+        <div class="ds-card__head">
             <div>
                 <p class="text-sm font-semibold text-ink">Remedial & perbaikan nilai</p>
                 <p class="mt-0.5 text-xs text-ink-muted">Nilai lama tetap tersimpan. Kebijakan nilai efektif mengikuti pengaturan sekolah.</p>
             </div>
         </div>
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-4 py-3">Siswa</th>
                         <th class="px-3 py-3 text-center">Nilai asli</th>
@@ -252,10 +252,10 @@
                             <td class="px-3 py-3">
                                 <form method="POST" action="{{ route('guru.nilai.remedial', [$penilaian, $cell]) }}" class="flex flex-wrap items-center gap-2">
                                     @csrf
-                                    <input type="number" step="0.01" min="0" max="{{ $penilaian->skor_maksimal }}" name="nilai_remedial" class="form-input !w-20 !py-1 !text-center !text-xs" placeholder="Nilai" required>
-                                    <input type="date" name="tanggal_remedial" value="{{ now()->toDateString() }}" class="form-input !w-36 !py-1 !text-xs">
-                                    <input type="text" name="catatan" maxlength="255" class="form-input !w-40 !py-1 !text-xs" placeholder="Catatan">
-                                    <button type="submit" class="btn-secondary btn-sm">Simpan</button>
+                                    <input type="number" step="0.01" min="0" max="{{ $penilaian->skor_maksimal }}" name="nilai_remedial" class="ds-input !w-20 !py-1 !text-center !text-xs" placeholder="Nilai" required>
+                                    <input type="date" name="tanggal_remedial" value="{{ now()->toDateString() }}" class="ds-input !w-36 !py-1 !text-xs">
+                                    <input type="text" name="catatan" maxlength="255" class="ds-input !w-40 !py-1 !text-xs" placeholder="Catatan">
+                                    <button type="submit" class="ds-btn ds-btn--subtle ds-btn--sm">Simpan</button>
                                 </form>
                             </td>
                         </tr>

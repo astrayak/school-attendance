@@ -4,7 +4,7 @@
 @section('deskripsi', ucfirst($semester->nama_semester).' '.$semester->tahunAjaran?->nama_tahun_ajaran.' · KKM '.$ringkasan['kkm'])
 
 @section('aksi')
-    <a href="{{ route('admin.laporan-nilai.index', ['semester' => $semester->id_semester]) }}" class="btn-secondary btn-sm">
+    <a href="{{ route('admin.laporan-nilai.index', ['semester' => $semester->id_semester]) }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="arrow-left" class="h-4 w-4"></i> Laporan
     </a>
 @endsection
@@ -22,10 +22,10 @@
     <x-stat-card label="Siswa" :nilai="$ringkasan['siswa']->count()" ikon="users" />
 </div>
 
-<div class="card mt-6 overflow-hidden">
+<div class="ds-card mt-6 overflow-hidden">
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-line">
-            <thead class="table-head">
+        <table class="ds-table min-w-full divide-y divide-line">
+            <thead>
                 <tr>
                     <th class="px-3 py-3">No</th>
                     <th class="px-3 py-3">NIS</th>
@@ -63,8 +63,8 @@
     </div>
 </div>
 
-<div class="card mt-6 overflow-hidden">
-    <div class="card-header">
+<div class="ds-card mt-6 overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Riwayat perubahan nilai</p>
             <p class="mt-0.5 text-xs text-ink-muted">30 perubahan terakhir pada cakupan ini. Jejak lama tidak dihapus.</p>
@@ -74,8 +74,8 @@
         <x-empty judul="Belum ada perubahan" pesan="Belum ada nilai yang diubah pada cakupan ini." ikon="history" />
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-4 py-2.5">Siswa</th>
                         <th class="px-3 py-2.5 text-center">Sebelum</th>

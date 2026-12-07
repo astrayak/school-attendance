@@ -4,7 +4,7 @@
 @section('deskripsi', 'Tunjukkan QR Code ini kepada guru saat absensi menggunakan scanner.')
 
 @section('aksi')
-    <a href="{{ route('siswa.dashboard') }}" class="btn-ghost btn-sm">Kembali</a>
+    <a href="{{ route('siswa.dashboard') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Kembali</a>
 @endsection
 
 @section('konten')
@@ -14,10 +14,10 @@
 
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="xl:col-span-2">
-        <div class="card overflow-hidden">
+        <div class="ds-card overflow-hidden">
             <div class="border-l-2 border-l-accent bg-paper px-6 py-5 print:hidden">
                 <div>
-                    <p class="kicker">Kartu absensi digital</p>
+                    <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Kartu absensi digital</p>
                     <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink">{{ $siswa->nama_lengkap }}</h2>
                     <p class="mt-1 text-[12.5px] text-ink-muted">{{ $kelas?->nama_kelas ?? 'Belum memiliki kelas' }} · NIS {{ $siswa->nis }}</p>
                 </div>
@@ -45,10 +45,10 @@
                     </p>
 
                     <div class="mt-6 flex w-full flex-col gap-2 sm:flex-row print:hidden">
-                        <button type="button" class="btn-secondary flex-1" onclick="window.print()">
+                        <button type="button" class="ds-btn ds-btn--subtle flex-1" onclick="window.print()">
                             <i data-lucide="printer" class="h-4 w-4"></i> Cetak / Simpan PDF
                         </button>
-                        <a href="{{ route('siswa.dashboard') }}" class="btn-ghost flex-1">Ke Dashboard</a>
+                        <a href="{{ route('siswa.dashboard') }}" class="ds-btn ds-btn--ghost flex-1">Ke Dashboard</a>
                     </div>
                 </div>
             </div>
@@ -56,11 +56,11 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Cara menggunakan</p>
             </div>
-            <div class="card-body space-y-3 text-sm text-ink-soft">
+            <div class="space-y-3 text-sm text-ink-soft">
                 <div class="flex gap-3">
                     <span class="grid h-7 w-7 shrink-0 place-items-center rounded-sm bg-moss-soft text-xs font-bold text-moss">1</span>
                     <p>Tunjukkan QR Code ini kepada guru saat sesi pembelajaran berlangsung.</p>
@@ -76,11 +76,11 @@
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Keamanan</p>
             </div>
-            <div class="card-body space-y-3 text-sm text-ink-soft">
+            <div class="space-y-3 text-sm text-ink-soft">
                 <div class="flex items-start gap-3">
                     <i data-lucide="lock" class="mt-0.5 h-4 w-4 shrink-0 text-moss"></i>
                     <p>QR hanya menyimpan token acak. Tidak ada nama, NIS, atau data pribadi di dalamnya.</p>
@@ -96,8 +96,8 @@
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Identitas kartu</p>
             </div>
             <dl class="divide-y divide-line text-sm">

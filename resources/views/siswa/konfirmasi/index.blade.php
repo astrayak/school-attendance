@@ -4,7 +4,7 @@
 @section('deskripsi', 'Konfirmasi apakah sesi pembelajaran benar-benar berlangsung.')
 
 @section('aksi')
-    <a href="{{ route('siswa.dashboard') }}" class="btn-ghost btn-sm">Dashboard</a>
+    <a href="{{ route('siswa.dashboard') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Dashboard</a>
 @endsection
 
 @section('konten')
@@ -19,8 +19,8 @@
     @forelse ($daftar as $permintaan)
         @php($sesi = $permintaan->sesiAbsensi)
         @php($menunggu = $permintaan->status_permintaan === \App\Models\PermintaanKonfirmasi::MENUNGGU)
-        <div class="card overflow-hidden {{ $menunggu ? 'ring-1 ring-ochre-soft' : '' }}">
-            <div class="card-body">
+        <div class="ds-card overflow-hidden {{ $menunggu ? 'ring-1 ring-ochre-soft' : '' }}">
+            <div>
                 <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="flex min-w-0 items-start gap-3">
                         <span class="grid h-11 w-11 shrink-0 place-items-center rounded-sm {{ $menunggu ? 'bg-ochre-soft text-ochre' : 'bg-paper-deep text-ink-muted' }}">
@@ -66,12 +66,12 @@
                         <p class="mt-0.5 text-xs text-ink-muted">Jawaban Anda membantu memastikan absensi sesuai dengan kenyataan.</p>
                         <form method="POST" action="{{ route('siswa.konfirmasi.jawab', $permintaan) }}" class="mt-3 space-y-3">
                             @csrf
-                            <input type="text" name="keterangan" class="form-input" maxlength="255" placeholder="Keterangan tambahan (opsional)">
+                            <input type="text" name="keterangan" class="ds-input" maxlength="255" placeholder="Keterangan tambahan (opsional)">
                             <div class="flex flex-col gap-2 sm:flex-row">
-                                <button type="submit" name="jawaban" value="{{ \App\Models\PermintaanKonfirmasi::BERLANGSUNG }}" class="btn-primary flex-1">
+                                <button type="submit" name="jawaban" value="{{ \App\Models\PermintaanKonfirmasi::BERLANGSUNG }}" class="ds-btn ds-btn--primary flex-1">
                                     <i data-lucide="check" class="h-4 w-4"></i> Ya, pembelajaran berlangsung
                                 </button>
-                                <button type="submit" name="jawaban" value="{{ \App\Models\PermintaanKonfirmasi::TIDAK_BERLANGSUNG }}" class="btn-danger flex-1" onclick="return confirm('Laporkan bahwa pembelajaran tidak berlangsung? Admin akan memeriksa sesi ini.')">
+                                <button type="submit" name="jawaban" value="{{ \App\Models\PermintaanKonfirmasi::TIDAK_BERLANGSUNG }}" class="ds-btn ds-btn--danger flex-1" onclick="return confirm('Laporkan bahwa pembelajaran tidak berlangsung? Admin akan memeriksa sesi ini.')">
                                     <i data-lucide="x" class="h-4 w-4"></i> Tidak berlangsung
                                 </button>
                             </div>
@@ -89,7 +89,7 @@
             </div>
         </div>
     @empty
-        <div class="card">
+        <div class="ds-card">
             <x-empty judul="Tidak ada permintaan" pesan="Saat ini tidak ada permintaan konfirmasi untuk Anda. Permintaan muncul setelah guru menyimpan absensi." ikon="badge-check" />
         </div>
     @endforelse

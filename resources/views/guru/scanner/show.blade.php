@@ -6,8 +6,8 @@
 @endsection
 
 @section('aksi')
-    <a href="{{ route('guru.absensi.show', $sesi) }}" class="btn-secondary btn-sm"><i data-lucide="clipboard-list" class="h-4 w-4"></i> Isi Manual</a>
-    <a href="{{ route('guru.scanner.index') }}" class="btn-ghost btn-sm">Kembali</a>
+    <a href="{{ route('guru.absensi.show', $sesi) }}" class="ds-btn ds-btn--subtle ds-btn--sm"><i data-lucide="clipboard-list" class="h-4 w-4"></i> Isi Manual</a>
+    <a href="{{ route('guru.scanner.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Kembali</a>
 @endsection
 
 @section('konten')
@@ -36,11 +36,11 @@
 <div class="grid gap-6 xl:grid-cols-3"
      x-data="pemindaiQr(window.konfigurasiPemindai)">
     <div class="space-y-6 xl:col-span-2">
-        <div class="card overflow-hidden">
+        <div class="ds-card overflow-hidden">
             <div class="border-l-2 border-l-accent bg-paper px-6 py-5">
                 <div class="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <p class="kicker">Scanner kehadiran</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Scanner kehadiran</p>
                         <h2 class="mt-1.5 font-serif text-xl font-semibold text-ink">{{ $sesi->jadwal?->mataPelajaran?->nama_mata_pelajaran ?? 'Sesi' }}</h2>
                         <p class="mt-1 text-[12.5px] text-ink-muted">
                             {{ $sesi->jadwal?->kelas?->nama_kelas }} ·
@@ -49,7 +49,7 @@
                         </p>
                     </div>
                     <div class="border border-line bg-surface px-3 py-2 text-right">
-                        <p class="kicker">Jendela absensi</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Jendela absensi</p>
                         <p class="mt-1 font-mono text-[12px] font-medium tabular-nums text-ink">{{ $sesi->waktu_absensi_dibuka?->format('H:i') }}–{{ $sesi->waktu_absensi_ditutup?->format('H:i') }}</p>
                     </div>
                 </div>
@@ -70,7 +70,7 @@
                 </div>
             </div>
 
-            <div class="card-body space-y-4">
+            <div class="space-y-4">
                 <div class="relative overflow-hidden rounded-sm bg-ink ring-1 ring-inset ring-ink-soft">
                     <div class="aspect-video w-full">
                         <video x-ref="video" class="h-full w-full object-cover" playsinline muted></video>
@@ -88,10 +88,10 @@
                 </div>
 
                 <div class="flex flex-wrap gap-2">
-                    <button type="button" class="btn-primary" @click="mulai()" x-show="!memindai">
+                    <button type="button" class="ds-btn ds-btn--primary" @click="mulai()" x-show="!memindai">
                         <i data-lucide="camera" class="h-4 w-4"></i> Mulai Kamera
                     </button>
-                    <button type="button" class="btn-secondary" @click="hentikan()" x-show="memindai" x-cloak>
+                    <button type="button" class="ds-btn ds-btn--subtle" @click="hentikan()" x-show="memindai" x-cloak>
                         <i data-lucide="camera-off" class="h-4 w-4"></i> Hentikan Kamera
                     </button>
                     <span class="inline-flex items-center gap-2 rounded-sm bg-paper-deep px-3 py-2 text-xs font-medium text-ink-soft" x-show="memproses" x-cloak>
@@ -100,21 +100,17 @@
                 </div>
 
                 <div class="rounded-sm border px-4 py-3 text-sm"
-                     :class="{
-                         'border-moss-soft bg-moss-soft text-moss': jenis === 'sukses',
-                         'border-clay-soft bg-clay-soft text-clay': jenis === 'error',
-                         'border-slateblue-soft bg-slateblue-soft text-slateblue': jenis === 'info',
-                     }"
+                     :class="{ 'border-moss-soft bg-moss-soft text-moss': jenis === 'sukses', 'border-clay-soft bg-clay-soft text-clay': jenis === 'error', 'border-slateblue-soft bg-slateblue-soft text-slateblue': jenis === 'info', }"
                      role="status" aria-live="polite">
                     <p x-text="pesan">{{ $konfigurasiPemindai['pesan'] }}</p>
                 </div>
 
                 <form class="rounded-sm border border-dashed border-line-strong bg-paper/70 p-4" @submit.prevent="kirim($refs.tokenManual.value); $refs.tokenManual.value = ''">
-                    <label for="token_manual" class="form-label">Input token manual</label>
+                    <label for="token_manual" class="ds-label">Input token manual</label>
                     <p class="mb-2 text-xs text-ink-muted">Gunakan bila kamera tidak tersedia. Token dapat diminta siswa dari halaman QR Code miliknya.</p>
                     <div class="flex flex-col gap-2 sm:flex-row">
-                        <input type="text" id="token_manual" x-ref="tokenManual" class="form-input flex-1 font-mono text-xs" maxlength="160" minlength="10" placeholder="Tempel token QR di sini" autocomplete="off">
-                        <button type="submit" class="btn-secondary" :disabled="memproses">
+                        <input type="text" id="token_manual" x-ref="tokenManual" class="ds-input flex-1 font-mono text-xs" maxlength="160" minlength="10" placeholder="Tempel token QR di sini" autocomplete="off">
+                        <button type="submit" class="ds-btn ds-btn--subtle" :disabled="memproses">
                             <i data-lucide="send" class="h-4 w-4"></i> Catat Kehadiran
                         </button>
                     </div>
@@ -122,8 +118,8 @@
             </div>
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Riwayat pemindaian</p>
                     <p class="mt-0.5 text-xs text-ink-muted">15 pemindaian terakhir pada sesi ini.</p>
@@ -151,14 +147,14 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Finalisasi sesi</p>
                     <p class="mt-0.5 text-xs text-ink-muted">Semua siswa harus tercatat sebelum finalisasi.</p>
                 </div>
             </div>
-            <div class="card-body space-y-3">
+            <div class="space-y-3">
                 <div class="flex items-center justify-between rounded-sm bg-paper px-4 py-3 text-sm">
                     <span class="text-ink-soft">Tercatat</span>
                     <span class="font-semibold text-ink"><span x-text="ringkasan.terisi">{{ $catatan->count() }}</span> / <span x-text="ringkasan.total">{{ $siswa->count() }}</span></span>
@@ -169,7 +165,7 @@
                 <form method="POST" action="{{ route('guru.scanner.finalisasi', $sesi) }}">
                     @csrf
                     <button type="submit"
-                            class="btn-primary w-full"
+                            class="ds-btn ds-btn--primary w-full"
                             :disabled="ringkasan.total === 0 || ringkasan.terisi < ringkasan.total"
                             onclick="return confirm('Finalisasi absensi QR sesi ini?')">
                         <i data-lucide="check-check" class="h-4 w-4"></i> Finalisasi Absensi
@@ -178,12 +174,12 @@
                         Lengkapi <span x-text="Math.max(ringkasan.total - ringkasan.terisi, 0)"></span> siswa lagi atau gunakan pengisian manual.
                     </p>
                 </form>
-                <a href="{{ route('guru.absensi.show', $sesi) }}" class="btn-ghost w-full">Lengkapi Secara Manual</a>
+                <a href="{{ route('guru.absensi.show', $sesi) }}" class="ds-btn ds-btn--ghost w-full">Lengkapi Secara Manual</a>
             </div>
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Siswa belum tercatat</p>
                     <p class="mt-0.5 text-xs text-ink-muted">Daftar awal saat halaman dimuat.</p>

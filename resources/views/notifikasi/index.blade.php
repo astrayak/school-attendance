@@ -6,7 +6,7 @@
 @section('aksi')
     <form method="POST" action="{{ route('notifikasi.baca-semua') }}">
         @csrf
-        <button type="submit" class="btn-secondary btn-sm">
+        <button type="submit" class="ds-btn ds-btn--subtle ds-btn--sm">
             <i data-lucide="check-check" class="h-4 w-4"></i>
             Tandai semua dibaca
         </button>
@@ -14,8 +14,8 @@
 @endsection
 
 @section('konten')
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Kotak masuk</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $notifikasi->total() }} notifikasi tersimpan</p>
@@ -36,7 +36,7 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <p class="text-sm font-semibold text-ink">{{ $item->judul }}</p>
                             @if (! $item->sudah_dibaca)
-                                <span class="badge bg-moss-soft text-moss ring-moss/20">Baru</span>
+                                <span class="ds-badge bg-moss-soft text-moss ring-moss/20">Baru</span>
                             @endif
                         </div>
                         <p class="mt-1 whitespace-pre-line text-sm leading-relaxed text-ink-soft">{{ $item->pesan }}</p>
@@ -46,13 +46,13 @@
                         @if (! $item->sudah_dibaca)
                             <form method="POST" action="{{ route('notifikasi.baca', $item) }}">
                                 @csrf
-                                <button type="submit" class="btn-ghost btn-sm">
+                                <button type="submit" class="ds-btn ds-btn--ghost ds-btn--sm">
                                     Tandai dibaca
                                 </button>
                             </form>
                         @endif
                         @if ($item->url)
-                            <a href="{{ route('notifikasi.baca', $item) }}" class="btn-secondary btn-sm">Buka</a>
+                            <a href="{{ route('notifikasi.baca', $item) }}" class="ds-btn ds-btn--subtle ds-btn--sm">Buka</a>
                         @endif
                     </div>
                 </li>

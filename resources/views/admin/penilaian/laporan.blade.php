@@ -4,41 +4,41 @@
 @section('deskripsi', 'Pantau kelengkapan dan ketercapaian nilai seluruh mata pelajaran dan kelas.')
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('admin.laporan-nilai.index') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
-            <select name="semester" class="form-select">
+            <select name="semester" class="ds-select">
                 @foreach ($semesterList as $item)
                     <option value="{{ $item->id_semester }}" @selected($idSemester === (int) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} {{ $item->tahunAjaran?->nama_tahun_ajaran }}
                     </option>
                 @endforeach
             </select>
-            <select name="mapel" class="form-select">
+            <select name="mapel" class="ds-select">
                 <option value="">Semua mata pelajaran</option>
                 @foreach ($mapelList as $item)
                     <option value="{{ $item->id_mata_pelajaran }}" @selected((string) $idMapel === (string) $item->id_mata_pelajaran)>{{ $item->nama_mata_pelajaran }}</option>
                 @endforeach
             </select>
-            <select name="kelas" class="form-select">
+            <select name="kelas" class="ds-select">
                 <option value="">Semua kelas</option>
                 @foreach ($kelasList as $item)
                     <option value="{{ $item->id_kelas }}" @selected((string) $idKelas === (string) $item->id_kelas)>{{ $item->nama_kelas }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="btn-secondary">Tampilkan</button>
+            <button type="submit" class="ds-btn ds-btn--subtle">Tampilkan</button>
         </form>
     </div>
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <p class="text-sm font-semibold text-ink">Ringkasan per mata pelajaran & kelas</p>
         <p class="text-xs text-ink-muted">{{ $baris->count() }} cakupan</p>
     </div>
     <div class="overflow-x-auto">
-        <table class="min-w-full divide-y divide-line">
-            <thead class="table-head">
+        <table class="ds-table min-w-full divide-y divide-line">
+            <thead>
                 <tr>
                     <th class="px-4 py-3">Mata pelajaran</th>
                     <th class="px-3 py-3">Kelas</th>
@@ -69,7 +69,7 @@
                         <td class="px-3 py-3 text-right">
                             <a
                                 href="{{ route('admin.laporan-nilai.detail', ['semester' => $idSemester, 'mapel' => $item['mata_pelajaran']->id_mata_pelajaran, 'kelas' => $item['kelas']->id_kelas]) }}"
-                                class="btn-ghost btn-sm"
+                                class="ds-btn ds-btn--ghost ds-btn--sm"
                                 title="Lihat detail"
                             >
                                 <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>

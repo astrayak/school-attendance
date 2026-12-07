@@ -4,21 +4,21 @@
 @section('deskripsi', $siswa->nama_lengkap . ' · NIS ' . $siswa->nis)
 
 @section('aksi')
-    <a href="{{ route('admin.siswa.edit', $siswa) }}" class="btn-secondary btn-sm">
+    <a href="{{ route('admin.siswa.edit', $siswa) }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="pencil" class="h-4 w-4"></i> Ubah
     </a>
-    <a href="{{ route('admin.siswa.index') }}" class="btn-ghost btn-sm">Kembali</a>
+    <a href="{{ route('admin.siswa.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Kembali</a>
 @endsection
 
 @section('konten')
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="space-y-6 xl:col-span-2">
-        <div class="card overflow-hidden">
+        <div class="ds-card overflow-hidden">
             <div class="border-l-2 border-l-accent bg-paper px-6 py-6">
                 <div class="flex flex-wrap items-center gap-5">
                     <x-avatar :pengguna="$siswa->pengguna" :nama="$siswa->nama_lengkap" ukuran="lg" />
                     <div class="min-w-0 flex-1">
-                        <p class="kicker">Profil siswa</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Profil siswa</p>
                         <h2 class="mt-1 font-serif text-xl font-semibold tracking-tight text-ink">{{ $siswa->nama_lengkap }}</h2>
                         <p class="mt-1 text-[12.5px] text-ink-muted">
                             NIS {{ $siswa->nis }}{{ $siswa->nisn ? ' · NISN '.$siswa->nisn : '' }}
@@ -31,7 +31,7 @@
                         </div>
                     </div>
                     <div class="border-l border-line pl-5 text-right">
-                        <p class="kicker">Kehadiran periode</p>
+                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Kehadiran periode</p>
                         <p class="mt-1 font-serif text-[28px] font-semibold leading-none tabular-nums text-ink">{{ $persentase }}%</p>
                         <p class="mt-1 font-mono text-[9.5px] uppercase tracking-[0.06em] text-ink-muted">{{ $dari->format('d/m/Y') }} – {{ $sampai->format('d/m/Y') }}</p>
                     </div>
@@ -86,8 +86,8 @@
             <x-stat-card label="Alpha" :nilai="$rekapMapel->sum('alpha')" ikon="x-circle" warna="rose" />
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Rekap per mata pelajaran</p>
                     <p class="mt-0.5 text-xs text-ink-muted">Periode {{ $dari->format('d/m/Y') }} – {{ $sampai->format('d/m/Y') }}.</p>
@@ -97,8 +97,8 @@
                 <x-empty judul="Belum ada rekap mapel" pesan="Sesi absensi yang sudah berakhir akan muncul di sini." ikon="book-open" />
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-line text-sm">
-                        <thead class="table-head">
+                    <table class="ds-table min-w-full divide-y divide-line text-sm">
+                        <thead>
                             <tr>
                                 <th class="px-5 py-3">Mata pelajaran</th>
                                 <th class="px-3 py-3 text-center">Pertemuan</th>
@@ -129,8 +129,8 @@
             @endif
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Absensi terbaru</p>
                     <p class="mt-0.5 text-xs text-ink-muted">10 catatan terakhir siswa.</p>
@@ -140,8 +140,8 @@
                 <x-empty judul="Belum ada catatan absensi" ikon="list-checks" />
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-line text-sm">
-                        <thead class="table-head">
+                    <table class="ds-table min-w-full divide-y divide-line text-sm">
+                        <thead>
                             <tr>
                                 <th class="px-5 py-3">Tanggal</th>
                                 <th class="px-4 py-3">Mata pelajaran</th>
@@ -174,8 +174,8 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">QR Code siswa</p>
                     <p class="mt-0.5 text-xs text-ink-muted">Digunakan saat pemindaian absensi.</p>
@@ -183,7 +183,7 @@
                 <x-badge :teks="$siswa->kodeQrAktif ? 'Aktif' : 'Tidak ada'"
                     :warna="$siswa->kodeQrAktif ? 'bg-moss-soft text-moss ring-moss/20' : 'bg-clay-soft text-clay ring-clay/20'" />
             </div>
-            <div class="card-body">
+            <div>
                 @if ($qrSvg)
                     <div class="mx-auto w-full max-w-[240px] rounded-sm border border-line bg-surface p-3">
                         <div class="[&>svg]:h-auto [&>svg]:w-full">{!! $qrSvg !!}</div>
@@ -201,7 +201,7 @@
                 <div class="mt-4 space-y-2">
                     <form method="POST" action="{{ route('admin.siswa.qr.regenerasi', $siswa) }}">
                         @csrf
-                        <button type="submit" class="btn-secondary w-full" onclick="return confirm('Buat QR Code baru? QR Code lama akan langsung dicabut.')">
+                        <button type="submit" class="ds-btn ds-btn--subtle w-full" onclick="return confirm('Buat QR Code baru? QR Code lama akan langsung dicabut.')">
                             <i data-lucide="refresh-cw" class="h-4 w-4"></i>
                             Regenerasi QR
                         </button>
@@ -209,7 +209,7 @@
                     @if ($siswa->kodeQrAktif)
                         <form method="POST" action="{{ route('admin.siswa.qr.cabut', $siswa) }}">
                             @csrf
-                            <button type="submit" class="btn-ghost w-full text-clay hover:bg-clay-soft" onclick="return confirm('Cabut QR Code aktif siswa ini?')">
+                            <button type="submit" class="ds-btn ds-btn--ghost w-full text-clay hover:bg-clay-soft" onclick="return confirm('Cabut QR Code aktif siswa ini?')">
                                 <i data-lucide="ban" class="h-4 w-4"></i>
                                 Cabut QR Aktif
                             </button>
@@ -222,8 +222,8 @@
             </div>
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Riwayat kelas</p>
             </div>
             @if ($siswa->riwayatKelas->isEmpty())
@@ -252,8 +252,8 @@
             @endif
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Riwayat konfirmasi</p>
             </div>
             @php($konfirmasi = $siswa->permintaanKonfirmasi->sortByDesc('dibuat_pada')->take(5))

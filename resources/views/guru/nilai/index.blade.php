@@ -4,61 +4,61 @@
 @section('deskripsi', 'Kelola penilaian, bobot komponen, dan pengisian nilai untuk kelas yang Anda ampu.')
 
 @section('aksi')
-    <a href="{{ route('guru.nilai.create') }}" class="btn-primary btn-sm">
+    <a href="{{ route('guru.nilai.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">
         <i data-lucide="plus" class="h-4 w-4"></i> Buat Penilaian
     </a>
 @endsection
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('guru.nilai.index') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
-            <select name="semester" class="form-select">
+            <select name="semester" class="ds-select">
                 @foreach ($semesterList as $item)
                     <option value="{{ $item->id_semester }}" @selected((string) $idSemester === (string) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} {{ $item->tahunAjaran?->nama_tahun_ajaran }}
                     </option>
                 @endforeach
             </select>
-            <select name="kelas" class="form-select">
+            <select name="kelas" class="ds-select">
                 <option value="">Semua kelas</option>
                 @foreach ($kelas as $item)
                     <option value="{{ $item->id_kelas }}" @selected((string) $idKelas === (string) $item->id_kelas)>{{ $item->nama_kelas }}</option>
                 @endforeach
             </select>
-            <select name="status" class="form-select">
+            <select name="status" class="ds-select">
                 <option value="">Semua status</option>
                 @foreach (\App\Models\Penilaian::STATUS as $kunci => $label)
                     <option value="{{ $kunci }}" @selected($status === $kunci)>{{ $label }}</option>
                 @endforeach
             </select>
             <div class="flex gap-2">
-                <button type="submit" class="btn-secondary">Filter</button>
-                <a href="{{ route('guru.nilai.index') }}" class="btn-ghost">Reset</a>
+                <button type="submit" class="ds-btn ds-btn--subtle">Filter</button>
+                <a href="{{ route('guru.nilai.index') }}" class="ds-btn ds-btn--ghost">Reset</a>
             </div>
         </form>
     </div>
 </div>
 
-<div class="card overflow-hidden">
-    <div class="card-header">
+<div class="ds-card overflow-hidden">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Daftar penilaian</p>
             <p class="mt-0.5 text-xs text-ink-muted">{{ $daftar->total() }} penilaian · bobot diambil dari komponen jenis penilaian</p>
         </div>
-        <a href="{{ route('guru.nilai.rekap', ['semester' => $idSemester]) }}" class="btn-secondary btn-sm">
+        <a href="{{ route('guru.nilai.rekap', ['semester' => $idSemester]) }}" class="ds-btn ds-btn--subtle ds-btn--sm">
             <i data-lucide="bar-chart-3" class="h-4 w-4"></i> Rekap Nilai
         </a>
     </div>
 
     @if ($daftar->isEmpty())
         <x-empty judul="Belum ada penilaian" pesan="Buat penilaian pertama untuk kelas yang Anda ampu." ikon="clipboard-list">
-            <a href="{{ route('guru.nilai.create') }}" class="btn-primary btn-sm">Buat penilaian</a>
+            <a href="{{ route('guru.nilai.create') }}" class="ds-btn ds-btn--primary ds-btn--sm">Buat penilaian</a>
         </x-empty>
     @else
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-5 py-3">Penilaian</th>
                         <th class="px-4 py-3">Kelas</th>
@@ -80,9 +80,9 @@
                                     {{ $item->mataPelajaran?->nama_mata_pelajaran }} · {{ $item->komponen?->jenis?->nama }}
                                 </p>
                             </td>
-                            <td class="table-cell">{{ $item->kelas?->nama_kelas }}</td>
-                            <td class="table-cell">{{ $item->tanggal_penilaian?->format('d/m/Y') }}</td>
-                            <td class="table-cell text-center tabular-nums">{{ rtrim(rtrim(number_format($bobot, 2, ',', '.'), '0'), ',') }}%</td>
+                            <td>{{ $item->kelas?->nama_kelas }}</td>
+                            <td>{{ $item->tanggal_penilaian?->format('d/m/Y') }}</td>
+                            <td class="text-center tabular-nums">{{ rtrim(rtrim(number_format($bobot, 2, ',', '.'), '0'), ',') }}%</td>
                             <td class="px-4 py-3">
                                 <div class="flex items-center gap-2">
                                     <div class="h-1.5 w-20 overflow-hidden bg-paper-deep">
@@ -106,10 +106,10 @@
                             </td>
                             <td class="px-4 py-3 text-right">
                                 <div class="inline-flex items-center gap-1">
-                                    <a href="{{ route('guru.nilai.input', $item) }}" class="btn-ghost btn-sm" title="Input nilai">
+                                    <a href="{{ route('guru.nilai.input', $item) }}" class="ds-btn ds-btn--ghost ds-btn--sm" title="Input nilai">
                                         <i data-lucide="list-checks" class="h-3.5 w-3.5"></i>
                                     </a>
-                                    <a href="{{ route('guru.nilai.edit', $item) }}" class="btn-ghost btn-sm" title="Ubah penilaian">
+                                    <a href="{{ route('guru.nilai.edit', $item) }}" class="ds-btn ds-btn--ghost ds-btn--sm" title="Ubah penilaian">
                                         <i data-lucide="pencil" class="h-3.5 w-3.5"></i>
                                     </a>
                                 </div>

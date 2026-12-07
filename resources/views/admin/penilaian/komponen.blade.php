@@ -4,27 +4,27 @@
 @section('deskripsi', 'Atur bobot tiap jenis penilaian per mata pelajaran, kelas, dan semester.')
 
 @section('konten')
-<div class="card mb-6">
-    <div class="card-body">
+<div class="ds-card mb-6">
+    <div>
         <form method="GET" action="{{ route('admin.komponen-penilaian.index') }}" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto]">
-            <select name="semester" class="form-select">
+            <select name="semester" class="ds-select">
                 @foreach ($semesterList as $item)
                     <option value="{{ $item->id_semester }}" @selected($idSemester === (int) $item->id_semester)>
                         {{ ucfirst($item->nama_semester) }} {{ $item->tahunAjaran?->nama_tahun_ajaran }}
                     </option>
                 @endforeach
             </select>
-            <select name="kelas" class="form-select">
+            <select name="kelas" class="ds-select">
                 @foreach ($kelasList as $item)
                     <option value="{{ $item->id_kelas }}" @selected($idKelas === (int) $item->id_kelas)>{{ $item->nama_kelas }}</option>
                 @endforeach
             </select>
-            <select name="mapel" class="form-select">
+            <select name="mapel" class="ds-select">
                 @foreach ($mapelList as $item)
                     <option value="{{ $item->id_mata_pelajaran }}" @selected($idMapel === (int) $item->id_mata_pelajaran)>{{ $item->nama_mata_pelajaran }}</option>
                 @endforeach
             </select>
-            <button type="submit" class="btn-secondary">Tampilkan</button>
+            <button type="submit" class="ds-btn ds-btn--subtle">Tampilkan</button>
         </form>
     </div>
 </div>
@@ -36,8 +36,8 @@
     </div>
 @endif
 
-<div class="card">
-    <div class="card-header">
+<div class="ds-card">
+    <div class="ds-card__head">
         <div>
             <p class="text-sm font-semibold text-ink">Bobot komponen</p>
             <p class="mt-0.5 text-xs text-ink-muted">Total bobot sebaiknya 100%. Nilai akhir dinormalisasi dari bobot yang terisi.</p>
@@ -52,8 +52,8 @@
         <input type="hidden" name="id_mata_pelajaran" value="{{ $idMapel }}">
 
         <div class="overflow-x-auto">
-            <table class="min-w-full divide-y divide-line">
-                <thead class="table-head">
+            <table class="ds-table min-w-full divide-y divide-line">
+                <thead>
                     <tr>
                         <th class="px-4 py-3">Jenis penilaian</th>
                         <th class="px-3 py-3">Deskripsi</th>
@@ -74,7 +74,7 @@
                                     type="number" step="0.01" min="0" max="100"
                                     name="bobot[{{ $item->id_jenis_penilaian }}]"
                                     value="{{ old('bobot.'.$item->id_jenis_penilaian, $bobot->get($item->id_jenis_penilaian) ?? 0) }}"
-                                    class="form-input bobot-input !py-1.5 !text-center tabular-nums"
+                                    class="ds-input bobot-input !py-1.5 !text-center tabular-nums"
                                     @disabled($terkunci)
                                 >
                             </td>
@@ -90,7 +90,7 @@
         @unless ($terkunci)
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3">
                 <p class="font-mono text-[11px] text-ink-muted">Total: <span id="total-bobot">{{ $total }}</span>%</p>
-                <button type="submit" class="btn-primary">
+                <button type="submit" class="ds-btn ds-btn--primary">
                     <i data-lucide="save" class="h-4 w-4"></i> Simpan Bobot
                 </button>
             </div>

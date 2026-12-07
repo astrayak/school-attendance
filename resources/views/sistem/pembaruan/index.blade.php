@@ -4,7 +4,7 @@
 @section('deskripsi', 'Periksa kondisi aplikasi dan jalankan pembaruan database/cache dari satu tempat.')
 
 @section('aksi')
-    <a href="{{ route('sistem.troubleshooting.index') }}" class="btn-secondary btn-sm">
+    <a href="{{ route('sistem.troubleshooting.index') }}" class="ds-btn ds-btn--subtle ds-btn--sm">
         <i data-lucide="wrench" class="h-4 w-4"></i> Riwayat Troubleshooting
     </a>
 @endsection
@@ -17,13 +17,13 @@
 @endif
 
 <div class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-    <div class="card p-4">
-        <p class="kicker">Versi aplikasi</p>
+    <div class="ds-card p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Versi aplikasi</p>
         <p class="mt-3 font-serif text-2xl font-semibold leading-none text-ink">{{ $pemeriksaan['versi_aplikasi'] }}</p>
         <p class="mt-2 text-xs text-ink-muted">Laravel {{ $pemeriksaan['laravel'] }} · PHP {{ $pemeriksaan['php'] }}</p>
     </div>
-    <div class="card p-4">
-        <p class="kicker">Database</p>
+    <div class="ds-card p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Database</p>
         <p class="mt-3 text-sm font-semibold text-ink">{{ $pemeriksaan['database'] }}</p>
         <p class="mt-2 text-xs text-ink-muted">
             Migrasi terakhir: {{ $pemeriksaan['migrasi_terakhir'] ?? 'belum ada' }}
@@ -32,25 +32,25 @@
             @endif
         </p>
     </div>
-    <div class="card p-4">
-        <p class="kicker">Semester aktif</p>
+    <div class="ds-card p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Semester aktif</p>
         <p class="mt-3 text-sm font-semibold text-ink">{{ $pemeriksaan['semester_aktif'] }}</p>
         <p class="mt-2 text-xs text-ink-muted">Jadwal guru &amp; rekap mengikuti periode ini.</p>
     </div>
-    <div class="card p-4">
-        <p class="kicker">Storage &amp; tampilan</p>
+    <div class="ds-card p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Storage &amp; tampilan</p>
         <p class="mt-3 text-sm font-semibold {{ $pemeriksaan['storage_writable'] ? 'text-moss' : 'text-clay' }}">
             {{ $pemeriksaan['storage_writable'] ? 'Writable' : 'Tidak writable' }}
         </p>
         <p class="mt-2 text-xs text-ink-muted">{{ $pemeriksaan['view_cached'] }} view ter-compile.</p>
     </div>
-    <div class="card p-4">
-        <p class="kicker">Log aplikasi</p>
+    <div class="ds-card p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Log aplikasi</p>
         <p class="mt-3 text-sm font-semibold text-ink">{{ $pemeriksaan['log_size'] }}</p>
         <p class="mt-2 text-xs text-ink-muted">File: storage/logs/laravel.log</p>
     </div>
-    <div class="card p-4">
-        <p class="kicker">Ruang disk</p>
+    <div class="ds-card p-4">
+        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-ink-muted">Ruang disk</p>
         <p class="mt-3 text-sm font-semibold text-ink">{{ $pemeriksaan['disk_free'] ?? 'Tidak diketahui' }}</p>
         <p class="mt-2 text-xs text-ink-muted">Sisa ruang pada direktori aplikasi.</p>
     </div>
@@ -58,14 +58,14 @@
 
 <div class="grid gap-6 xl:grid-cols-3">
     <div class="space-y-6 xl:col-span-2">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Tindakan pembaruan</p>
                     <p class="mt-0.5 text-xs text-ink-muted">Jalankan berurutan bila perlu: migrasi → bersihkan cache → bangun ulang cache view.</p>
                 </div>
             </div>
-            <div class="card-body">
+            <div>
                 <form method="POST" action="{{ route('sistem.pembaruan.jalankan') }}" class="space-y-4">
                     @csrf
                     <div class="grid gap-3 sm:grid-cols-2">
@@ -90,7 +90,7 @@
                         <p class="mr-auto text-xs text-ink-muted">
                             Pembaruan tidak mengubah source code aplikasi. Untuk update kode, deploy terlebih dahulu lalu jalankan migrasi &amp; cache di sini.
                         </p>
-                        <button type="submit" class="btn-primary" @disabled(! $bisaMenjalankan)>
+                        <button type="submit" class="ds-btn ds-btn--primary" @disabled(! $bisaMenjalankan)>
                             <i data-lucide="refresh-cw" class="h-4 w-4"></i> Jalankan Pembaruan
                         </button>
                     </div>
@@ -98,21 +98,21 @@
             </div>
         </div>
 
-        <div class="card overflow-hidden">
-            <div class="card-header">
+        <div class="ds-card overflow-hidden">
+            <div class="ds-card__head">
                 <div>
                     <p class="text-sm font-semibold text-ink">Riwayat pembaruan terakhir</p>
                     <p class="mt-0.5 text-xs text-ink-muted">8 tindakan terakhir yang dijalankan di aplikasi ini.</p>
                 </div>
-                <a href="{{ route('sistem.troubleshooting.index') }}" class="btn-ghost btn-sm">Lihat semua</a>
+                <a href="{{ route('sistem.troubleshooting.index') }}" class="ds-btn ds-btn--ghost ds-btn--sm">Lihat semua</a>
             </div>
 
             @if ($riwayat->isEmpty())
                 <x-empty judul="Belum ada riwayat" pesan="Belum ada pembaruan yang dijalankan." ikon="history" />
             @else
                 <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-line">
-                        <thead class="table-head">
+                    <table class="ds-table min-w-full divide-y divide-line">
+                        <thead>
                             <tr>
                                 <th class="px-5 py-3">Waktu</th>
                                 <th class="px-4 py-3">Tindakan</th>
@@ -148,11 +148,11 @@
     </div>
 
     <div class="space-y-6">
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Konfigurasi</p>
             </div>
-            <div class="card-body space-y-2 text-xs text-ink-soft">
+            <div class="space-y-2 text-xs text-ink-soft">
                 <p class="flex justify-between gap-3"><span>Driver sesi</span><strong class="font-mono text-ink">{{ $pemeriksaan['session_driver'] }}</strong></p>
                 <p class="flex justify-between gap-3"><span>Cache</span><strong class="font-mono text-ink">{{ $pemeriksaan['cache_store'] }}</strong></p>
                 <p class="flex justify-between gap-3"><span>Laravel</span><strong class="font-mono text-ink">{{ $pemeriksaan['laravel'] }}</strong></p>
@@ -160,11 +160,11 @@
             </div>
         </div>
 
-        <div class="card">
-            <div class="card-header">
+        <div class="ds-card">
+            <div class="ds-card__head">
                 <p class="text-sm font-semibold text-ink">Catatan</p>
             </div>
-            <div class="card-body space-y-3 text-xs text-ink-muted">
+            <div class="space-y-3 text-xs text-ink-muted">
                 <p><strong class="text-ink-soft">Migrasi database</strong> menambah/mengubah tabel. Jalankan setelah update source code.</p>
                 <p><strong class="text-ink-soft">Bersihkan cache</strong> menghapus cache lama agar perubahan konfigurasi/view terbaca.</p>
                 <p><strong class="text-ink-soft">Bangun ulang cache view</strong> mempercepat render Blade.</p>
