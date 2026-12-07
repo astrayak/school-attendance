@@ -7,7 +7,12 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\GuruController as AdminGuruController;
 use App\Http\Controllers\Admin\GuruPiketController;
 use App\Http\Controllers\Admin\JadwalController;
+use App\Http\Controllers\Admin\JenisPenilaianController;
 use App\Http\Controllers\Admin\KelasController;
+use App\Http\Controllers\Admin\KomponenPenilaianController;
+use App\Http\Controllers\Admin\KriteriaPenilaianController;
+use App\Http\Controllers\Admin\KunciNilaiController;
+use App\Http\Controllers\Admin\LaporanNilaiController as AdminLaporanNilaiController;
 use App\Http\Controllers\Admin\LaporanController;
 use App\Http\Controllers\Admin\LogAktivitasController;
 use App\Http\Controllers\Admin\MataPelajaranController;
@@ -22,12 +27,16 @@ use App\Http\Controllers\Admin\TahunAjaranController;
 use App\Http\Controllers\Guru\AbsensiController;
 use App\Http\Controllers\Guru\DashboardController as GuruDashboardController;
 use App\Http\Controllers\Guru\JadwalController as GuruJadwalController;
+use App\Http\Controllers\Guru\NilaiController as GuruNilaiController;
+use App\Http\Controllers\Guru\PenilaianController as GuruPenilaianController;
 use App\Http\Controllers\Guru\PiketController;
 use App\Http\Controllers\Guru\ProfilController as GuruProfilController;
 use App\Http\Controllers\Guru\ScannerController;
+use App\Http\Controllers\Guru\RekapNilaiController;
 use App\Http\Controllers\Guru\SesiController as GuruSesiController;
 use App\Http\Controllers\Siswa\DashboardController as SiswaDashboardController;
 use App\Http\Controllers\Siswa\KonfirmasiController;
+use App\Http\Controllers\Siswa\NilaiController as SiswaNilaiController;
 use App\Http\Controllers\Siswa\ProfilController;
 use App\Http\Controllers\Siswa\QrController;
 use App\Http\Controllers\Siswa\RekapController;
@@ -90,6 +99,24 @@ Route::middleware(['auth', 'peran:admin'])->prefix('admin')->name('admin.')->gro
 
     Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
     Route::get('laporan/ekspor', [LaporanController::class, 'ekspor'])->name('laporan.ekspor');
+
+    Route::get('jenis-penilaian', [JenisPenilaianController::class, 'index'])->name('jenis-penilaian.index');
+    Route::post('jenis-penilaian', [JenisPenilaianController::class, 'store'])->name('jenis-penilaian.store');
+    Route::put('jenis-penilaian/{jenisPenilaian}', [JenisPenilaianController::class, 'update'])->name('jenis-penilaian.update');
+    Route::post('jenis-penilaian/{jenisPenilaian}/status', [JenisPenilaianController::class, 'status'])->name('jenis-penilaian.status');
+
+    Route::get('komponen-penilaian', [KomponenPenilaianController::class, 'index'])->name('komponen-penilaian.index');
+    Route::post('komponen-penilaian', [KomponenPenilaianController::class, 'store'])->name('komponen-penilaian.store');
+
+    Route::get('kriteria-penilaian', [KriteriaPenilaianController::class, 'index'])->name('kriteria-penilaian.index');
+    Route::post('kriteria-penilaian', [KriteriaPenilaianController::class, 'store'])->name('kriteria-penilaian.store');
+    Route::post('kriteria-penilaian/{kriteria}/status', [KriteriaPenilaianController::class, 'status'])->name('kriteria-penilaian.status');
+
+    Route::get('kunci-nilai', [KunciNilaiController::class, 'index'])->name('kunci-nilai.index');
+    Route::post('kunci-nilai/{semester}/toggle', [KunciNilaiController::class, 'toggle'])->name('kunci-nilai.toggle');
+
+    Route::get('laporan-nilai', [AdminLaporanNilaiController::class, 'index'])->name('laporan-nilai.index');
+    Route::get('laporan-nilai/detail', [AdminLaporanNilaiController::class, 'detail'])->name('laporan-nilai.detail');
     Route::get('rekap-siswa', [RekapSiswaController::class, 'index'])->name('rekap-siswa.index');
     Route::get('log-aktivitas', [LogAktivitasController::class, 'index'])->name('log.index');
     Route::get('pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
@@ -111,6 +138,22 @@ Route::middleware(['auth', 'peran:guru'])->prefix('guru')->name('guru.')->group(
     Route::post('scanner/{sesi}/finalisasi', [ScannerController::class, 'finalisasi'])->name('scanner.finalisasi');
     Route::get('guru-piket', [PiketController::class, 'index'])->name('piket.index');
     Route::post('guru-piket/{sesi}/ambil-alih', [PiketController::class, 'ambilAlih'])->name('piket.ambil-alih');
+
+    Route::get('penilaian', [GuruPenilaianController::class, 'index'])->name('nilai.index');
+    Route::get('penilaian/tambah', [GuruPenilaianController::class, 'create'])->name('nilai.create');
+    Route::post('penilaian', [GuruPenilaianController::class, 'store'])->name('nilai.store');
+    Route::get('penilaian/{penilaian}/ubah', [GuruPenilaianController::class, 'edit'])->name('nilai.edit');
+    Route::put('penilaian/{penilaian}', [GuruPenilaianController::class, 'update'])->name('nilai.update');
+    Route::post('penilaian/{penilaian}/status', [GuruPenilaianController::class, 'ubahStatus'])->name('nilai.status');
+    Route::post('penilaian/{penilaian}/publikasi', [GuruPenilaianController::class, 'publikasi'])->name('nilai.publikasi');
+    Route::get('penilaian/{penilaian}/nilai', [GuruNilaiController::class, 'input'])->name('nilai.input');
+    Route::post('penilaian/{penilaian}/nilai', [GuruNilaiController::class, 'simpan'])->name('nilai.simpan');
+    Route::post('penilaian/{penilaian}/nilai/{nilai}/remedial', [GuruNilaiController::class, 'remedial'])->name('nilai.remedial');
+
+    Route::get('rekap-nilai', [RekapNilaiController::class, 'index'])->name('nilai.rekap');
+    Route::get('rekap-nilai/ekspor', [RekapNilaiController::class, 'ekspor'])->name('nilai.rekap.ekspor');
+    Route::get('rekap-nilai/cetak', [RekapNilaiController::class, 'cetak'])->name('nilai.rekap.cetak');
+    Route::get('akademik-siswa/{siswa}', [RekapNilaiController::class, 'siswa'])->name('nilai.siswa');
 });
 
 Route::middleware(['auth', 'peran:siswa'])->prefix('siswa')->name('siswa.')->group(function () {
@@ -124,6 +167,8 @@ Route::middleware(['auth', 'peran:siswa'])->prefix('siswa')->name('siswa.')->gro
     Route::get('rekap-harian', [RekapController::class, 'harian'])->name('rekap.harian');
     Route::get('konfirmasi', [KonfirmasiController::class, 'index'])->name('konfirmasi.index');
     Route::post('konfirmasi/{permintaan}', [KonfirmasiController::class, 'jawab'])->name('konfirmasi.jawab');
+
+    Route::get('nilai', [SiswaNilaiController::class, 'index'])->name('nilai.index');
 });
 
 Route::middleware('auth')->group(function () {

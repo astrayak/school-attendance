@@ -8,6 +8,7 @@ use App\Models\JadwalGuruPiket;
 use App\Models\SesiAbsensi;
 use App\Services\LayananGuruPiket;
 use App\Services\LayananJadwal;
+use App\Services\LayananNilai;
 use App\Services\LayananPeriode;
 use App\Services\LayananSesi;
 use App\Support\Status;
@@ -24,6 +25,7 @@ class DashboardController extends Controller
         LayananGuruPiket $layananPiket,
         LayananJadwal $layananJadwal,
         LayananPeriode $periode,
+        LayananNilai $layananNilai,
     ): View {
         $guru = $this->profilGuru($request);
         $pengguna = $request->user();
@@ -73,6 +75,7 @@ class DashboardController extends Controller
 
         $urutanHari = array_keys(Status::HARI);
         $labelPeriode = $periode->label($semesterAktif);
+        $ringkasanNilai = $layananNilai->statistikGuru($pengguna);
 
         return view('guru.dashboard', compact(
             'guru',
@@ -87,6 +90,7 @@ class DashboardController extends Controller
             'jadwalPiket',
             'notifikasi',
             'urutanHari',
+            'ringkasanNilai',
         ));
     }
 }

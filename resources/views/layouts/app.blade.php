@@ -31,6 +31,13 @@
                 ['label' => 'Rekap Siswa', 'rute' => 'admin.rekap-siswa.index', 'ikon' => 'clipboard-list', 'aktif' => ['admin.rekap-siswa.*']],
                 ['label' => 'Laporan', 'rute' => 'admin.laporan.index', 'ikon' => 'bar-chart-3', 'aktif' => ['admin.laporan.*']],
             ]],
+            ['judul' => 'Penilaian', 'item' => [
+                ['label' => 'Jenis Penilaian', 'rute' => 'admin.jenis-penilaian.index', 'ikon' => 'tags', 'aktif' => ['admin.jenis-penilaian.*']],
+                ['label' => 'Komponen & Bobot', 'rute' => 'admin.komponen-penilaian.index', 'ikon' => 'percent', 'aktif' => ['admin.komponen-penilaian.*']],
+                ['label' => 'Kriteria Ketuntasan', 'rute' => 'admin.kriteria-penilaian.index', 'ikon' => 'target', 'aktif' => ['admin.kriteria-penilaian.*']],
+                ['label' => 'Kunci Nilai', 'rute' => 'admin.kunci-nilai.index', 'ikon' => 'lock', 'aktif' => ['admin.kunci-nilai.*']],
+                ['label' => 'Laporan Nilai', 'rute' => 'admin.laporan-nilai.index', 'ikon' => 'file-spreadsheet', 'aktif' => ['admin.laporan-nilai.*']],
+            ]],
             ['judul' => 'Sistem', 'item' => [
                 ['label' => 'Pembaruan Sistem', 'rute' => 'sistem.pembaruan.index', 'ikon' => 'refresh-cw', 'aktif' => ['sistem.pembaruan.*']],
                 ['label' => 'Log Aktivitas', 'rute' => 'admin.log.index', 'ikon' => 'history', 'aktif' => ['admin.log.*']],
@@ -47,6 +54,10 @@
                 ['label' => 'Jadwal Saya', 'rute' => 'guru.jadwal.index', 'ikon' => 'calendar-days', 'aktif' => ['guru.jadwal.*']],
                 ['label' => 'Sesi Absensi', 'rute' => 'guru.sesi.index', 'ikon' => 'list-checks', 'aktif' => ['guru.sesi.*', 'guru.absensi.*']],
                 ['label' => 'Scanner QR', 'rute' => 'guru.scanner.index', 'ikon' => 'scan-line', 'aktif' => ['guru.scanner.*']],
+            ]],
+            ['judul' => 'Penilaian', 'item' => [
+                ['label' => 'Daftar Penilaian', 'rute' => 'guru.nilai.index', 'ikon' => 'clipboard-list', 'aktif' => ['guru.nilai.index', 'guru.nilai.create', 'guru.nilai.edit', 'guru.nilai.input', 'guru.nilai.siswa']],
+                ['label' => 'Rekap Nilai', 'rute' => 'guru.nilai.rekap', 'ikon' => 'bar-chart-3', 'aktif' => ['guru.nilai.rekap', 'guru.nilai.rekap.*']],
             ]],
             ['judul' => 'Piket', 'item' => [
                 ['label' => 'Guru Piket', 'rute' => 'guru.piket.index', 'ikon' => 'shield-check', 'aktif' => ['guru.piket.*']],
@@ -71,6 +82,9 @@
                 ['label' => 'Rekap Mapel', 'rute' => 'siswa.rekap.mapel', 'ikon' => 'bar-chart-3', 'aktif' => ['siswa.rekap.mapel']],
                 ['label' => 'Rekap Harian', 'rute' => 'siswa.rekap.harian', 'ikon' => 'calendar-check', 'aktif' => ['siswa.rekap.harian']],
                 ['label' => 'Konfirmasi', 'rute' => 'siswa.konfirmasi.index', 'ikon' => 'badge-check', 'aktif' => ['siswa.konfirmasi.*']],
+            ]],
+            ['judul' => 'Akademik', 'item' => [
+                ['label' => 'Nilai Saya', 'rute' => 'siswa.nilai.index', 'ikon' => 'graduation-cap', 'aktif' => ['siswa.nilai.*']],
             ]],
             ['judul' => 'Sistem', 'item' => [
                 ['label' => 'Pembaruan Sistem', 'rute' => 'sistem.pembaruan.index', 'ikon' => 'refresh-cw', 'aktif' => ['sistem.pembaruan.*']],

@@ -6,6 +6,9 @@
 @endsection
 
 @section('aksi')
+    <a href="{{ route('guru.nilai.index') }}" class="btn-secondary btn-sm">
+        <i data-lucide="clipboard-list" class="h-4 w-4"></i> Penilaian
+    </a>
     <a href="{{ route('guru.sesi.index') }}" class="btn-primary btn-sm">
         <i data-lucide="list-checks" class="h-4 w-4"></i> Sesi Hari Ini
     </a>
@@ -17,6 +20,32 @@
     <x-stat-card label="Belum Diisi" :nilai="$statistik['belum_diisi']" ikon="clock" warna="ochre" keterangan="Menunggu pencatatan" />
     <x-stat-card label="Menunggu Konfirmasi" :nilai="$statistik['menunggu_konfirmasi']" ikon="badge-check" warna="slateblue" keterangan="Menunggu jawaban siswa" />
     <x-stat-card label="Perlu Pemeriksaan" :nilai="$statistik['perlu_pemeriksaan']" ikon="alert-triangle" warna="clay" keterangan="Perlu ditindaklanjuti" />
+</div>
+
+<div class="mt-5 card">
+    <div class="card-header">
+        <div>
+            <h3 class="section-title">Ringkasan penilaian</h3>
+            <p class="mt-0.5 text-[12px] text-ink-muted">
+                {{ $ringkasanNilai['mapel'] }} mata pelajaran · {{ $ringkasanNilai['kelas'] }} kelas · {{ $ringkasanNilai['siswa'] }} siswa pada periode berjalan.
+            </p>
+        </div>
+        <a href="{{ route('guru.nilai.index') }}" class="btn-ghost btn-sm">Kelola penilaian</a>
+    </div>
+    <div class="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div class="px-5 py-4">
+            <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-muted">Penilaian berlangsung</p>
+            <p class="mt-1.5 font-serif text-2xl font-semibold tabular-nums text-ink">{{ $ringkasanNilai['aktif'] }}</p>
+        </div>
+        <div class="px-5 py-4">
+            <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-muted">Belum selesai</p>
+            <p class="mt-1.5 font-serif text-2xl font-semibold tabular-nums text-ochre">{{ $ringkasanNilai['belum_selesai'] }}</p>
+        </div>
+        <div class="px-5 py-4">
+            <p class="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-muted">Nilai belum lengkap</p>
+            <p class="mt-1.5 font-serif text-2xl font-semibold tabular-nums text-clay">{{ $ringkasanNilai['belum_lengkap'] }}</p>
+        </div>
+    </div>
 </div>
 
 @if ($piketAktif)
@@ -154,4 +183,5 @@
         </div>
     </div>
 </div>
+
 @endsection

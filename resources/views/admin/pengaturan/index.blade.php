@@ -75,6 +75,49 @@
                 </div>
             </div>
 
+            <div class="card mt-6">
+                <div class="card-header">
+                    <div>
+                        <p class="text-sm font-semibold text-ink">Penilaian Akademik</p>
+                        <p class="mt-0.5 text-xs text-ink-muted">Kebijakan nilai akhir, remedial, dan KKM bawaan. Berlaku untuk perhitungan berikutnya.</p>
+                    </div>
+                </div>
+                <div class="card-body grid gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="kkm_bawaan" class="form-label">KKM/KKTP bawaan</label>
+                        <input type="number" step="0.01" min="0" max="100" id="kkm_bawaan" name="kkm_bawaan" value="{{ old('kkm_bawaan', $nilai['kkm_bawaan']) }}" class="form-input" required>
+                        <p class="form-help">Dipakai bila tidak ada kriteria khusus pada mapel/kelas/semester.</p>
+                        @error('kkm_bawaan') <p class="form-error">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="pembulatan_nilai" class="form-label">Desimal nilai akhir</label>
+                        <input type="number" min="0" max="4" id="pembulatan_nilai" name="pembulatan_nilai" value="{{ old('pembulatan_nilai', $nilai['pembulatan_nilai']) }}" class="form-input" required>
+                        <p class="form-help">Jumlah angka di belakang koma pada nilai akhir dan normalisasi.</p>
+                        @error('pembulatan_nilai') <p class="form-error">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="kebijakan_nilai_kosong" class="form-label">Nilai kosong</label>
+                        <select id="kebijakan_nilai_kosong" name="kebijakan_nilai_kosong" class="form-select" required>
+                            @foreach (\App\Services\LayananNilai::KEBIJAKAN_NILAI_KOSONG as $kunci => $label)
+                                <option value="{{ $kunci }}" @selected(old('kebijakan_nilai_kosong', $nilai['kebijakan_nilai_kosong']) === $kunci)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <p class="form-help">Normalisasi menghitung dari bobot terisi; tunggu lengkap menahan nilai akhir sampai semua komponen terisi.</p>
+                        @error('kebijakan_nilai_kosong') <p class="form-error">{{ $message }}</p> @enderror
+                    </div>
+                    <div>
+                        <label for="kebijakan_nilai_remedial" class="form-label">Nilai setelah remedial</label>
+                        <select id="kebijakan_nilai_remedial" name="kebijakan_nilai_remedial" class="form-select" required>
+                            @foreach (\App\Services\LayananNilai::KEBIJAKAN_REMEDIAL as $kunci => $label)
+                                <option value="{{ $kunci }}" @selected(old('kebijakan_nilai_remedial', $nilai['kebijakan_nilai_remedial']) === $kunci)>{{ $label }}</option>
+                            @endforeach
+                        </select>
+                        <p class="form-help">Riwayat nilai lama selalu disimpan meskipun nilai efektif memakai nilai terbaru.</p>
+                        @error('kebijakan_nilai_remedial') <p class="form-error">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+            </div>
+
             <div class="mt-6 flex justify-end">
                 <button type="submit" class="btn-primary"><i data-lucide="save" class="h-4 w-4"></i> Simpan Pengaturan</button>
             </div>

@@ -17,6 +17,10 @@ class LayananPengaturan
         'zona_waktu' => 'Asia/Makassar',
         'kunci_absensi_otomatis' => true,
         'pengalihan_konfirmasi_otomatis' => true,
+        'kkm_bawaan' => 75,
+        'kebijakan_nilai_kosong' => 'normalisasi',
+        'kebijakan_nilai_remedial' => 'nilai_tertinggi',
+        'pembulatan_nilai' => 2,
     ];
 
     public const LABEL = [
@@ -27,6 +31,10 @@ class LayananPengaturan
         'zona_waktu' => 'Zona waktu aplikasi',
         'kunci_absensi_otomatis' => 'Kunci absensi otomatis saat waktu tutup',
         'pengalihan_konfirmasi_otomatis' => 'Alihkan konfirmasi otomatis ke petugas berikutnya',
+        'kkm_bawaan' => 'KKM/KKTP bawaan bila tidak ada kriteria khusus',
+        'kebijakan_nilai_kosong' => 'Kebijakan nilai akhir saat komponen belum lengkap',
+        'kebijakan_nilai_remedial' => 'Kebijakan nilai efektif setelah remedial',
+        'pembulatan_nilai' => 'Jumlah angka desimal nilai akhir',
     ];
 
     /** @var array<string, mixed> */
